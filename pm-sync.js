@@ -297,7 +297,7 @@
   /* ---------- Flussi ---------- */
   async function configure(apiUrl) { API = apiUrl; await kvSet('api', apiUrl); }
   async function init(defaultApi) {
-    API = (await kvGet('api')) || defaultApi; DEV = await deviceKeys(false);
+    API = defaultApi || (await kvGet('api')); DEV = await deviceKeys(false);
     const phase = DEV ? ((await kvGet('wrap')) ? 'locked' : ((await kvGet('phase')) || 'new')) : 'new';
     return { phase, api: API, deviceId: DEV && DEV.id, hasBio: !!(await kvGet('bio')) };
   }
