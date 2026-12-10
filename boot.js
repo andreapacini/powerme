@@ -21,19 +21,17 @@
     B.querySelectorAll('[data-go]').forEach(b => b.onclick = () => ({ pair, setup, recover })[b.dataset.go]());
   }
   const nameFld = () => '<div class="fld"><label for="gName">Nome di questo dispositivo</label><input id="gName" value="' + esc(guessName()) + '" maxlength="40"></div>';
-  const apiFld = api => '<details class="gadv"><summary>Indirizzo archivio</summary><div class="fld"><label for="gApi">URL API</label><input id="gApi" value="' + esc(api) + '"></div></details>';
   const back = '<button class="btn g" data-back>Indietro</button>';
   const bindBack = () => { const b = B.querySelector('[data-back]'); if (b) b.onclick = home; };
-  async function applyApi() { const a = $('gApi'); if (a && a.value.trim()) await PM.configure(a.value.trim()); }
 
   function setup() {
     view('<h1>Primo dispositivo</h1><p class="gsub">Crea la chiave dei dati su questo dispositivo. Il codice di configurazione è in <code>config.php</code> sul server.</p>' + nameFld() +
-      '<div class="fld"><label for="gTok">Codice di configurazione</label><input id="gTok" autocomplete="off" autocapitalize="off" spellcheck="false"></div>' + apiFld(boot.api) +
+      '<div class="fld"><label for="gTok">Codice di configurazione</label><input id="gTok" autocomplete="off" autocapitalize="off" spellcheck="false"></div>' +
       '<p class="gerr" hidden></p><div class="gbtns">' + back + '<button class="btn p" id="gOk">Configura</button></div>');
     bindBack();
     $('gOk').onclick = async () => {
       const b = $('gOk'); err(''); busy(b, true, 'Configuro…');
-      try { await applyApi(); const words = await PM.setupFirst($('gTok').value.trim(), $('gName').value.trim()); showWords(words); }
+      try { const words = await PM.setupFirst($('gTok').value.trim(), $('gName').value.trim()); showWords(words); }
       catch (e) { err(msg(e)); busy(b, false); }
     };
   }
@@ -47,12 +45,12 @@
     $('gOk').onclick = () => bio();
   }
   async function pair() {
-    view('<h1>Collega a PowerMe</h1><p class="gsub">Questo dispositivo chiederà l\'accesso. Poi lo approvi da un dispositivo già autorizzato, in Impostazioni → Dispositivi.</p>' + nameFld() + apiFld(boot.api) +
+    view('<h1>Collega a PowerMe</h1><p class="gsub">Questo dispositivo chiederà l\'accesso. Poi lo approvi da un dispositivo già autorizzato, in Impostazioni → Dispositivi.</p>' + nameFld() +
       '<p class="gerr" hidden></p><div class="gbtns">' + back + '<button class="btn p" id="gOk">Chiedi l\'accesso</button></div>');
     bindBack();
     $('gOk').onclick = async () => {
       const b = $('gOk'); err(''); busy(b, true, 'Invio…');
-      try { await applyApi(); const r = await PM.requestPairing($('gName').value.trim()); waiting(r.code); }
+      try { const r = await PM.requestPairing($('gName').value.trim()); waiting(r.code); }
       catch (e) { err(msg(e)); busy(b, false); }
     };
   }
@@ -72,12 +70,12 @@
   function recover() {
     view('<h1>Recupero</h1><p class="gsub">Scrivi le 24 parole della chiave di recupero, separate da spazi.</p>' + nameFld() +
       '<div class="fld"><label for="gWords">Chiave di recupero</label><textarea id="gWords" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></div>' +
-      '<label class="gchk"><input type="checkbox" id="gRevoke"> Revoca tutti gli altri dispositivi (se li hai persi)</label>' + apiFld(boot.api) +
+      '<label class="gchk"><input type="checkbox" id="gRevoke"> Revoca tutti gli altri dispositivi (se li hai persi)</label>' +
       '<p class="gerr" hidden></p><div class="gbtns">' + back + '<button class="btn p" id="gOk">Recupera</button></div>');
     bindBack();
     $('gOk').onclick = async () => {
       const b = $('gOk'); err(''); busy(b, true, 'Recupero…');
-      try { await applyApi(); await PM.recover($('gWords').value, $('gName').value.trim(), $('gRevoke').checked); bio(); }
+      try { await PM.recover($('gWords').value, $('gName').value.trim(), $('gRevoke').checked); bio(); }
       catch (e) { err(e.code === 'max_devices' ? 'Hai già 3 dispositivi: spunta «Revoca tutti gli altri dispositivi» oppure revocane uno da un dispositivo autorizzato.' : msg(e)); busy(b, false); }
     };
   }
