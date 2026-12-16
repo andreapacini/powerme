@@ -334,6 +334,13 @@
     await kvSet('wrap', wrap); await kvSet('name', name); await kvSet('phase', 'locked'); await kvSet('head', 0);
     await putMany('recs', (await allKeys('recs')).map(k => [k, undefined]));
   }
+  /* Passkey persa: con le 24 parole si ricollega lo STESSO dispositivo (nessun posto in più) e si toglie lo sblocco biometrico */
+  async function rebindWithWords(words) {
+    if (!DEV) throw new Error('Questo dispositivo non ha una chiave: usa Recupero.');
+    const name = (await kvGet('name')) || 'Dispositivo';
+    await recover(words, name, false);
+    await tx('kv', 'readwrite', s => s.delete('bio'));
+  }
   /* Sblocco: verifica biometrica, chiave dati, cache locale, poi sincronizza */
   async function unlock(skipBio) {
     if (!skipBio && !(await bioCheck())) throw new Error('Sblocco annullato');
@@ -357,7 +364,7 @@
   async function forget() { await wipeLocal(); }
 
   window.PM = {
-    init, configure, setupFirst, requestPairing, pairingCode, checkApproved, recover, unlock, bioRegister, sync, changed,
+    init, configure, setupFirst, requestPairing, pairingCode, checkApproved, recover, rebindWithWords, unlock, bioRegister, sync, changed,
     listDevices, approve, revoke, exportEncrypted, forget, fingerprint,
     get deviceId() { return DEV && DEV.id; }, get lastOk() { return lastOk; }, get lastErr() { return lastErr; },
     set onRemote(f) { onRemote = f; }, set onConflict(f) { onConflict = f; }, set onStatus(f) { onStatus = f; },
