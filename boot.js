@@ -89,9 +89,21 @@
     };
   }
   function locked() {
-    view('<h1>PowerMe</h1><p class="gsub">Bloccato.</p><p class="gerr" hidden></p><div class="gbtns"><button class="btn p" id="gOk">Sblocca</button></div>');
+    view('<h1>PowerMe</h1><p class="gsub">Bloccato.</p><p class="gerr" hidden></p><div class="gbtns"><button class="btn p" id="gOk">Sblocca</button></div><p class="gsub"><a href="#" id="gLost">Face ID / Touch ID non trova la passkey? Sblocca con le 24 parole</a></p>');
     $('gOk').onclick = () => unlock(false);
+    $('gLost').onclick = e => { e.preventDefault(); rebind(); };
     setTimeout(() => unlock(false), 50);
+  }
+  function rebind() {
+    view('<h1>Sblocca con le 24 parole</h1><p class="gsub">Usa questa strada solo se la passkey di Face ID / Touch ID è andata persa. Questo dispositivo resta collegato e non occupa un posto in più; dopo potrai registrare una nuova passkey.</p>' +
+      '<div class="fld"><label for="gWords">Chiave di recupero</label><textarea id="gWords" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></div>' +
+      '<p class="gerr" hidden></p><div class="gbtns"><button class="btn g" id="gBack">Indietro</button><button class="btn p" id="gOk">Sblocca</button></div>');
+    $('gBack').onclick = () => locked();
+    $('gOk').onclick = async () => {
+      const b = $('gOk'); err(''); busy(b, true, 'Verifica…');
+      try { await PM.rebindWithWords($('gWords').value); bio(); }
+      catch (e) { err(e.code === 'bad_recovery' ? 'Le parole non sono corrette.' : e.code === 'too_many_attempts' ? 'Troppi tentativi: riprova tra un\'ora.' : msg(e)); busy(b, false); }
+    };
   }
   async function unlock(skipBio) {
     const b = $('gOk'); busy(b, true, 'Sblocco…'); err('');
