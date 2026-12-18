@@ -14,7 +14,7 @@
   const busy = (b, on, lbl) => { if (!b) return; b.disabled = on; if (lbl) { b.dataset.l = b.dataset.l || b.textContent; b.textContent = on ? lbl : b.dataset.l; } };
 
   function home() {
-    view('<h1>PowerMe</h1><p class="gsub">Questo dispositivo non è ancora collegato.</p>' +
+    view('<p class="gsub">Questo dispositivo non è ancora collegato.</p>' +
       '<button class="gopt" data-go="pair"><b>Collega a PowerMe</b><span>Hai già PowerMe su un altro dispositivo: lo approvi da lì.</span></button>' +
       '<button class="gopt" data-go="setup"><b>Primo dispositivo</b><span>Configura PowerMe da zero con il codice di configurazione.</span></button>' +
       '<button class="gopt" data-go="recover"><b>Recupera con la chiave di 24 parole</b><span>Se hai perso l\'accesso dagli altri dispositivi.</span></button>');
@@ -89,7 +89,7 @@
     };
   }
   function locked() {
-    view('<h1>PowerMe</h1><p class="gsub">Bloccato.</p><p class="gerr" hidden></p><div class="gbtns"><button class="btn p" id="gOk">Sblocca</button></div><p class="gsub"><a href="#" id="gLost">Face ID / Touch ID non trova la passkey? Sblocca con le 24 parole</a></p>');
+    view('<p class="gsub">Bloccato.</p><p class="gerr" hidden></p><div class="gbtns"><button class="btn p" id="gOk">Sblocca</button></div><p class="gsub"><a href="#" id="gLost">Face ID / Touch ID non trova la passkey? Sblocca con le 24 parole</a></p>');
     $('gOk').onclick = () => unlock(false);
     $('gLost').onclick = e => { e.preventDefault(); rebind(); };
     setTimeout(() => unlock(false), 50);
@@ -127,7 +127,7 @@
 
   let boot = {};
   (async function () {
-    if (!window.crypto || !crypto.subtle || !window.indexedDB) { view('<h1>PowerMe</h1><p class="gsub">Questo browser non supporta la cifratura necessaria.</p>'); return; }
+    if (!window.crypto || !crypto.subtle || !window.indexedDB) { view('<p class="gsub">Questo browser non supporta la cifratura necessaria.</p>'); return; }
     boot = await PM.init(CFG.api || '');
     if (boot.phase === 'locked') locked();
     else if (boot.phase === 'pending') waiting();
