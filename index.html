@@ -349,7 +349,47 @@ table.mini .iconbtn{width:26px;height:26px;padding:0;line-height:0;display:inlin
 .fxconf{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
 .fxconf i{position:absolute;top:-12px;display:block;border-radius:2px;animation:conf 2.1s cubic-bezier(.25,.6,.4,1) forwards}
 @keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:0}}
-}tr.rconc td{color:#a3a392!important}tr.rconc .bup,tr.rconc .cb,tr.rconc .sopgo{opacity:.45}tr.rconc:hover td{color:var(--ink)!important}table.tconc th{color:#a3a392!important}</style>
+}tr.rconc td{color:#a3a392!important}tr.rconc .bup,tr.rconc .cb,tr.rconc .sopgo{opacity:.45}tr.rconc:hover td{color:var(--ink)!important}table.tconc th{color:#a3a392!important}.sidefoot .nav a.solo{font-weight:400!important}.incsw{display:flex!important;align-items:center;gap:6px;margin-top:6px;font-size:12px;cursor:pointer;justify-content:flex-end;white-space:nowrap}.incsw .incko{color:var(--red);font-weight:600}.incsw .incok{color:var(--green,#146c43)}.incsw .sw{transform:scale(.85);transform-origin:right center}tr[data-fid]{cursor:default}/* === UI kit iOS 18/12/2026: etichette B, interruttori a cerchio, segmentati === */
+.fld:has(>input:not([type=checkbox]):not([type=radio]):not([type=hidden]),>select,>textarea,>.ig){padding-top:14px}
+.fld:has(>input:not([type=checkbox]):not([type=radio]):not([type=hidden]),>select,>textarea,>.ig)>label{position:absolute;left:9px;top:6px;z-index:2;margin:0;font-size:11.5px;font-weight:600;line-height:16px;color:var(--soft);background:#fff;padding:0 5px;border-radius:6px;pointer-events:none;max-width:calc(100% - 28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:top .18s cubic-bezier(.3,.7,.3,1),font-size .18s,color .18s,background .18s}
+.fld:has(>input:placeholder-shown:not(:focus))>label,.fld:has(>textarea:placeholder-shown:not(:focus))>label,.fld:has(>.ig input:placeholder-shown:not(:focus))>label{top:23px;font-size:14px;font-weight:400;color:#8a8a78;background:transparent;display:flex;align-items:center;gap:6px}
+.fld:has(>input:not([type=checkbox]):not([type=radio]),>select,>textarea,>.ig):focus-within>label{top:-6px;font-size:11.5px;font-weight:600;color:var(--accent);background:transparent}
+.fld.miss:has(>input,>textarea,>.ig)>label{color:var(--red)}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.fld .ig:focus-within{border-color:var(--accent)!important;box-shadow:0 0 0 4px rgba(11,107,107,.14);outline:none}
+.fld input,.fld select,.fld textarea,.fld .ig{border-radius:12px}
+/* segmentato al posto delle select fino a 4 opzioni */
+.fld>select.segh{display:none!important}
+.fld:has(>.segc){padding-top:0}
+.fld:has(>.segc)>label{position:static!important;top:auto!important;background:none!important;padding:0!important;font-size:11.5px!important;font-weight:600!important;color:var(--soft)!important;white-space:normal}
+.segc{display:flex;flex-wrap:wrap;gap:2px;background:#e6e6d4;border-radius:12px;padding:3px}
+.segc button{flex:1 1 auto;min-width:0;min-height:32px;border:0;background:transparent;border-radius:9px;padding:6px 8px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.15;transition:background .15s,box-shadow .15s}
+.segc button[aria-pressed=true]{background:#fff;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.segc button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fld.miss>.segc{box-shadow:0 0 0 2px var(--red)}
+/* interruttori → cerchio, come Promemoria */
+.sw,.sw.sm,.vat .sw.sm{width:24px!important;height:24px!important;margin-top:0!important}
+.sw.sm{width:20px!important;height:20px!important}
+.vat .sw.sm{width:18px!important;height:18px!important}
+.sw i{border-radius:50%!important;background:#fff!important;box-shadow:inset 0 0 0 2px #c9c9b4!important;transition:background .18s,box-shadow .18s!important}
+.sw i:before{width:100%!important;height:100%!important;left:0!important;top:0!important;border-radius:50%!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/58% no-repeat!important;box-shadow:none!important;opacity:0;transform:scale(.4)!important;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .15s!important}
+.sw input:checked+i{background:var(--accent)!important;box-shadow:none!important}
+.sw input:checked+i:before{opacity:1;transform:scale(1)!important}
+.sw.req input:not(:checked)+i{background:#fff!important;box-shadow:inset 0 0 0 2px var(--red)!important}
+.sw input:disabled+i{opacity:.5}
+.incsw .sw{transform:none!important}
+@media (prefers-reduced-motion:reduce){.fld>label,.sw i,.sw i:before,.segc button{transition:none!important}}
+.fld:has(>input:placeholder-shown:not(:focus))>label,.fld:has(>textarea:placeholder-shown:not(:focus))>label,.fld:has(>.ig input:placeholder-shown:not(:focus))>label{top:23px!important;font-size:14px!important;font-weight:400!important;color:#8a8a78!important;background:transparent!important}.fld:focus-within:has(>input,>select,>textarea,>.ig):not(:has(>.segc))>label{top:-6px!important;font-size:11.5px!important;font-weight:600!important;color:var(--accent)!important;background:transparent!important}.fld.miss:has(>input:placeholder-shown,>.ig input:placeholder-shown)>label{color:var(--red)!important}#drawer .fld.lkpend{padding:14px 0 0!important;border:0!important;border-radius:0!important}.fld:focus-within:has(>input,>select,>textarea,>.ig):not(:has(>.segc))>label{left:0!important;padding:0!important}
+#drawer .fld input,#drawer .fld select,.fld input,.fld select{height:40px!important;padding-left:14px;padding-right:14px}
+.fld select{padding-right:44px!important}
+.fld .ig input{height:38px!important;padding-left:14px}
+.fld textarea{padding:10px 14px!important}
+.fld:has(>input:placeholder-shown:not(:focus))>label,.fld:has(>.ig input:placeholder-shown:not(:focus))>label{top:26px!important;left:10px!important}
+.fld:has(>textarea:placeholder-shown:not(:focus))>label{top:24px!important;left:10px!important}
+@media (pointer:fine){.btn:not(.sm){height:40px!important;padding:0 20px!important}}
+@media (pointer:coarse){.btn:not(.sm){height:46px!important;padding:0 24px!important}}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Oswald";font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}h1,#main h1,#main .vh h1,.soph,#dTitle,#drawer .cliname{font-family:"Oswald",Arial,Helvetica,sans-serif!important;text-transform:uppercase;letter-spacing:-1px!important;font-weight:500!important;font-size:1.5rem!important;line-height:1.15}
+.soph .badge,.soph .sbar,.soph .sp{font-family:Arial,Helvetica,sans-serif!important;text-transform:none;letter-spacing:0;font-weight:700}
+.sec h3.soph{font-size:14px!important;letter-spacing:-.3px!important}#drawer .sec h3.soph{font-size:15px!important}tr.csum td{color:var(--sky);font-weight:700;border-bottom:2px solid #c9c9b4}tr.csum td:first-child{color:var(--ink)}.m2{display:none}@media(max-width:640px){table.stack.mob2{display:table!important;width:100%;table-layout:auto!important}.stack.mob2 thead{display:table-header-group!important}.stack.mob2 tbody{display:table-row-group!important}.stack.mob2 tfoot{display:table-footer-group!important}.stack.mob2 tr{display:table-row!important;padding:0!important}.stack.mob2 td,.stack.mob2 th{display:table-cell!important;padding:9px 10px!important;text-align:left;white-space:normal!important;vertical-align:top;border-bottom:1px solid var(--line)}.stack.mob2 td::before{content:none!important}.stack.mob2 td.n,.stack.mob2 th.n{text-align:right!important;white-space:nowrap!important}.stack.mob2 .mhide{display:none!important}.stack.mob2 .m2{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--soft);line-height:1.35}.stack.mob2 .m2 i{font-style:normal;opacity:.75}.stack.mob2 .m2 em{font-style:normal}.stack.mob2 .m2 .badge,.stack.mob2 .m2 .pill{font-size:10px}}@media(max-width:640px){.stack.mob2.mfull .mhide{display:table-cell!important}.stack.mob2.mfull .m2{display:none!important}}tr.cgrp{cursor:pointer}tr.csub td{background:var(--hover,#f4f4ea)}tr.csub td:first-child{padding-left:24px}.cchev{display:inline-block;margin-left:6px;width:1em;text-align:center;color:var(--soft);font-weight:700}tr.csub td:first-child{padding-left:24px!important}</style>
 </head>
 <body class="gated">
 <div class="gate" id="gate"><div class="gcard"><div class="glogo"><svg viewBox="0 0 24 24"><path fill="#f2c200" d="M14.5 1.5L5 13.5h6l-1.5 9 9.5-12h-6z"/></svg>PowerMe</div><div id="gateBody"><p class="gsub">Avvio…</p></div></div></div>
