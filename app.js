@@ -1,5 +1,5 @@
 {
-const PM_VERS='2.9';
+const PM_VERS='3.0';
 /* ---------- icone (Iconoir/Lucide, tratto 1.5) ---------- */
 const ICO={check:'<path d="M5 13l4 4L19 7"/>',flusso:'<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6M6 9v6a3 3 0 003 3h6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',cartella:'<path d="M3 7.5V18a1.5 1.5 0 001.5 1.5h15A1.5 1.5 0 0021 18V9a1.5 1.5 0 00-1.5-1.5h-7.6L10 5H4.5A1.5 1.5 0 003 6.5z"/>',fulmine:'<path d="M14.5 1.5L6 13.2h5.2L9.5 22.5 18 10.6h-5.3z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',kanban:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',todo:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l1.5 1.5L11 8M7 15l1.5 1.5L11 13M13 9h6M13 15h6"/>',cerca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z"/>',server:'<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',euro:'<path d="M18 7a7 7 0 100 10M4 10h9M4 14h7"/>',listino:'<path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3M9 11h6M9 15h6"/>',download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>',consumi:'<path d="M4 20V10M10 20V4M16 20v-7M22 20V13"/>',tutto:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',copia:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/>',avviso:'<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',ore:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 const ico=(n,s)=>'<svg class="ico" width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(ICO[n]||ICO.tutto)+'</svg>';
@@ -41,7 +41,7 @@ const DEF_MODELLI=[
  {id:'m8',cat:'UX',nome:'Lista prezzi',tipo:'semplice',doc:''}
 ];
 const DEF={v:1,
-set:{tariffa:(window.PM_DEMO_DEF&&PM_DEMO_DEF.tariffa)||0,acconto:30,settimane:5,follow:7,cartella:(window.PM_DEMO_DEF&&PM_DEMO_DEF.cartella)||''},sops:DEF_SOPS,modelli:[],modelliV2:0,prev:[],prog:[],fat:[],costi:[],seq:1};
+set:{tariffa:(window.PM_DEMO_DEF&&PM_DEMO_DEF.tariffa)||0,acconto:30,settimane:5,follow:7,cartella:(window.PM_DEMO_DEF&&PM_DEMO_DEF.cartella)||''},sops:DEF_SOPS,modelli:[],modelliV2:0,prev:[],prog:[],fat:[],costi:[],clienti:[],seq:1};
 
 /* ---------- stato e persistenza (solo nel browser di Andrea) ---------- */
 /* Lo stato arriva decifrato da pm-sync.js (boot.js) e torna cifrato a ogni save() */
@@ -69,8 +69,8 @@ if(!st.sopPrevV2){st.sops.preventivo=JSON.parse(JSON.stringify(DEF_SOPS.preventi
 if(!st.modelliV2){st.modelli=JSON.parse(JSON.stringify(DEF_MODELLI));const MD=(window.PM_DEMO_DEF&&PM_DEMO_DEF.modelli)||{};st.modelli.forEach(m=>{if(MD[m.id])m.doc=MD[m.id]});st.modelliV2=1}
 st.sops=Object.assign({},JSON.parse(JSON.stringify(DEF_SOPS)),st.sops||{});
 function syncPdf(){const st0=(st.sops||{}).ux_completo;if(!st0)return;const i=(st0.steps||[]).findIndex(x=>/^Archivia il preventivo firmato/.test(x.s||''));if(i<0)return;(st.prog||[]).forEach(p=>{if(String(p.pdfFirmato||'').trim()&&projKey(p)==='ux_completo'){p.checks=p.checks||{};p.checks.ux_completo=p.checks.ux_completo||{};p.checks.ux_completo[i]=true}})}
-const save=()=>{dDirty=null;try{syncPdf()}catch(e){}try{syncImp()}catch(e){}setTimeout(()=>{try{toastCheck()}catch(e){}},0);try{window.PM&&PM.changed(st);persistOk=true}catch(e){persistOk=false}};
-window.__pmApply=s=>{st=migrate(Object.assign(JSON.parse(JSON.stringify(DEF)),s));render();if(document.body.classList.contains('open')&&typeof dState!=='undefined'&&dState&&dState.id){const o=find(dState.k,dState.id);if(!o)closeDrawer()}};
+const save=()=>{dDirty=null;try{syncPdf()}catch(e){}try{syncImp()}catch(e){}try{syncCli()}catch(e){console.error(e)}setTimeout(()=>{try{toastCheck()}catch(e){}},0);try{window.PM&&PM.changed(st);persistOk=true}catch(e){persistOk=false}};
+window.__pmApply=s=>{st=migrate(Object.assign(JSON.parse(JSON.stringify(DEF)),s));try{syncCli()}catch(e){console.error(e)}render();if(document.body.classList.contains('open')&&typeof dState!=='undefined'&&dState&&dState.id){const o=dState.k==='cli'?cliBy(dState.id):find(dState.k,dState.id);if(!o)closeDrawer()}};
 const ui={filter:{},q:{},period:'anno',modello:null,draft:null};
 
 /* ---------- utilità ---------- */
@@ -606,6 +606,7 @@ function newPick(){dState={k:'pick'};$('dTitle').textContent='Nuovo';$('dClose')
 function prevDialog(){dState={k:'pnew'};$('dTitle').textContent='Nuovo preventivo';$('dClose').hidden=false;
  let h=vPrevNuovo();h=h.replace(/<div class="vh"><h1>Nuovo preventivo<\/h1>/,'<div class="vh pnh">');let foot='';h=h.replace(/<div class="fab">([\s\S]*?)<\/div>$/,(m,x)=>{foot=x;return ''});
  $('dBody').innerHTML=h;$('dFoot').innerHTML='<span style="flex:1"></span>'+(foot||'<button class="btn g" data-act="cancelDraft">Annulla</button>');document.body.classList.add('open');
+ if(ui.draft&&ui.draft.ivaEsc==null&&ui.draft.rc==null)cliVat($('f_cliente'));
  const D=$('drawer');D.querySelectorAll('[data-mod]').forEach(b=>b.onclick=()=>{const mo=st.modelli.find(x=>x.id===b.dataset.mod);const ld=ui.fromLead&&find('prev',ui.fromLead);ui.modello=mo.id;ui.draft={leadId:ld?ld.id:null,cliente:ld?ld.cliente:'',titolo:ld&&ld.titolo?ld.titolo:mo.nome.replace(/^(UX|PAC|CNS|HST|IGY)\s+/,'').replace(/\s*Nome Cliente\s*/i,' ').trim(),tipo:mo.tipo,importo:ld&&ld.importo?ld.importo:'',ore:mo.tipo==='pac'?10:'',follow:secondWed(),note:ld?ld.note||'':'',doc:''};prevDialog()});
  const fc=$('f_cliente');if(fc)fc.oninput=()=>{$('fName').textContent=nomeFile(st.modelli.find(x=>x.id===ui.modello),fc.value)};
  D.querySelectorAll('[data-copyname]').forEach(b=>b.onclick=()=>copyText($('fName').textContent));D.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act,b));const fi=$('f_cliente')||D.querySelector('[data-mod]');fi&&fi.focus()}
@@ -817,15 +818,92 @@ function notulaDialog(n){
   if(isNew){n.id=uid();st.notule=st.notule||[];st.notule.push(n)}save();closeDrawer();toast(isNew?'Notula aggiunta':'Notula salvata',u)};
  if(!isNew)if($('nt_del'))$('nt_del').onclick=()=>{const u=snapshot();st.notule=st.notule.filter(x=>x.id!==n.id);save();closeDrawer();toast('Notula eliminata',u)};
 }
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-clitog]');if(!t)return;const c=t.dataset.clitog;ui.cliOpen=ui.cliOpen||{};ui.cliOpen[c]=!ui.cliOpen[c];render()});
+/* ---------- Clienti: scheda unica (20/12/2026) ----------
+   st.clienti = [{id,nome,piva,email,iva,no}]; card, preventivi e fatture puntano alla scheda con cliId.
+   L'ID nasce dal nome, così due dispositivi che creano la stessa scheda ottengono lo stesso ID. */
+const cNorm=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ');
+const cHash=t=>{let a=2166136261,b=5381;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,33)+c)>>>0}return a.toString(36)+b.toString(36)};
+const CLK=['prev','prog','fat'],CIVA=[['','IVA'],['esc','IVA esclusa'],['rc','Reverse charge']];
+const cliBy=id=>(st.clienti||[]).find(c=>c.id===id);
+const cliFind=n=>{const k=cNorm(n);return k?(st.clienti||[]).find(c=>cNorm(c.nome)===k):null};
+function syncCli(){
+ if(!Array.isArray(st.clienti))st.clienti=[];
+ const ids=new Map(),nm=new Map(),used=new Set();st.clienti.forEach(c=>{ids.set(c.id,c);const k=cNorm(c.nome);if(!nm.has(k))nm.set(k,c)});
+ CLK.forEach(k=>(st[k]||[]).forEach(o=>{const n=cNorm(o.cliente);if(!n){if(o.cliId)delete o.cliId;return}
+  let c=o.cliId&&ids.get(o.cliId);
+  /* le fatture emesse tengono il nome di quando sono state emesse */
+  if(!(c&&(cNorm(c.nome)===n||(k==='fat'&&o.stato==='fatta')))){c=nm.get(n);
+   if(!c){let id='c'+cHash(n);while(ids.has(id))id='c'+uid()+uid();c={id,nome:String(o.cliente).trim().replace(/\s+/g,' '),piva:'',email:'',iva:''};st.clienti.push(c);ids.set(id,c);nm.set(n,c)}
+   o.cliId=c.id}
+  used.add(c.id)}));
+ /* schede rimaste senza card e senza dati (es. nome corretto mentre lo scrivevi) */
+ if(st.clienti.some(c=>!used.has(c.id)&&!c.piva&&!c.email&&!c.iva))st.clienti=st.clienti.filter(c=>used.has(c.id)||c.piva||c.email||c.iva);
+}
+/* Nomi simili: solo segnalazione, decide Andrea */
+const cPlain=n=>cNorm(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\./g,'').replace(/[^a-z0-9]+/g,' ').replace(/\b(s ?r ?l ?s?|s ?p ?a|s ?a ?s|s ?n ?c|ss|ditta individuale|di)\b/g,' ').replace(/\s+/g,' ').trim();
+function cDist(a,b,mx){if(Math.abs(a.length-b.length)>mx)return mx+1;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+const CGEN=/^(studio|group|gruppo|italia|service|servizi|web|design|centro|the|il|la|lo|e|and)$/;
+function cliSame(a,b){if((a.no||[]).includes(b.id)||(b.no||[]).includes(a.id))return false;if(a.piva&&b.piva)return cNorm(a.piva).replace(/^it|\s/g,'')===cNorm(b.piva).replace(/^it|\s/g,'');
+ const x=cPlain(a.nome),y=cPlain(b.nome);if(!x||!y)return false;const X=x.replace(/ /g,''),Y=y.replace(/ /g,'');if(X===Y)return true;
+ const n=Math.min(X.length,Y.length);if(n>=5&&!/\d/.test(X+Y)&&cDist(X,Y,n>=9?2:1)<=(n>=9?2:1))return true;
+ const [s1,s2]=x.split(' ').length<=y.split(' ').length?[x.split(' '),y.split(' ')]:[y.split(' '),x.split(' ')];
+ return s1.every(w=>s2.includes(w))&&s1.some(w=>w.length>=4&&!CGEN.test(w))}
+function cliPairs(){const L=st.clienti||[],r=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(cliSame(L[i],L[j]))r.push([L[i],L[j]]);return r}
+const cliProg=id=>st.prog.filter(p=>p.cliId===id);
+const nInc=n=>n?n+(n===1?' incarico':' incarichi'):'Nessun incarico';
+/* Nuovo nome su card, preventivi e fatture non ancora emesse */
+function cliApply(from,to){let n=0;const old=from.nome;st.prog.forEach(p=>{if(p.cliId===from.id)st.costi.forEach(c=>{if(c.progettoId===p.id&&old&&c.desc)c.desc=String(c.desc).split(' · '+p.cliente).join(' · '+to.nome)})});
+ CLK.forEach(k=>(st[k]||[]).forEach(o=>{if(o.cliId!==from.id)return;o.cliId=to.id;if(k==='fat'&&o.stato==='fatta')return;o.cliente=to.nome;if(k==='prog')n++}));return n}
+function cliRename(c,v){const u=snapshot();c.nome=v;const n=cliApply(c,c);return{u,n}}
+function cliMerge(keep,lose){const u=snapshot();['piva','email','iva'].forEach(f=>{if(!keep[f]&&lose[f])keep[f]=lose[f]});keep.no=[...new Set((keep.no||[]).concat(lose.no||[]))].filter(x=>x!==keep.id&&x!==lose.id);if(!keep.no.length)delete keep.no;
+ st.clienti.forEach(c=>{if((c.no||[]).includes(lose.id))c.no=[...new Set(c.no.map(x=>x===lose.id?keep.id:x))].filter(x=>x!==c.id)});
+ cliApply(lose,keep);const ig=cliProg(keep.id).map(p=>p.igyId).filter(Boolean).sort()[0];if(ig)cliProg(keep.id).forEach(p=>{if(p.igyId)p.igyId=ig});
+ st.clienti=st.clienti.filter(c=>c.id!==lose.id);return u}
+/* Scheda cliente */
+function openCli(id){const c=cliBy(id);if(!c)return closeDrawer(true);if(!dState||dState.k!=='cli'||dState.id!==id)dUndo=null;dState={k:'cli',id};
+ $('dTitle').textContent='';$('drawer').setAttribute('aria-label','Cliente '+c.nome);$('dClose').hidden=false;
+ const ps=cliProg(id).sort((a,b)=>(isConc(a)-isConc(b))||String(b.creato||'').localeCompare(String(a.creato||''))),sm=cliPairs().filter(p=>p.includes(c)).map(p=>p[0]===c?p[1]:p[0]);
+ const F=(l,x,w)=>'<div class="fld'+(w?' w':'')+'"><label>'+l+'</label>'+x+'</div>';
+ $('dBody').innerHTML='<div class="sec"><div class="form">'+F('Cliente','<input id="cl_nome" value="'+esc(c.nome)+'" aria-required="true">',1)+F('P.IVA o codice fiscale','<input id="cl_piva" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(c.piva||'')+'">')+F('Email','<input id="cl_email" type="email" autocomplete="off" value="'+esc(c.email||'')+'">')+F('Regime IVA predefinito','<select id="cl_iva" data-noseg>'+CIVA.map(x=>'<option value="'+x[0]+'"'+((c.iva||'')===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>')+'</div></div>'+
+  (sm.length?'<div class="sec"><h3>Nomi simili</h3>'+sm.map(x=>simRow(c,x,1)).join('')+'</div>':'')+
+  '<div class="sec"><h3>Incarichi</h3>'+(ps.length?'<table class="mini clinc">'+ps.map(p=>'<tr data-cliprog="'+p.id+'" tabindex="0"><td>'+buPill(p.bu)+'</td><td>'+esc(cardName(p))+(p.bu==='CNS'&&!String(cardName(p)).includes(pacRif(p))?' · '+esc(pacRif(p)):'')+(isConc(p)?'':' <span class="badge b">Attivo</span>')+'</td><td class="n">'+eur(num(p.importo))+VS(p)+'</td></tr>').join('')+'</table>':'<p class="note" style="margin:0">Nessun incarico.</p>')+'</div>';
+ $('dFoot').innerHTML='<span style="flex:1"></span><button class="btn g" id="cl_undo"'+(dUndo?'':' hidden')+'>Annulla ultima modifica</button>';document.body.classList.add('open');
+ const done=(u,msg)=>{save();dUndo=u;dSavedAt=Date.now();if(dState&&dState.k==='cli'&&dState.id===id)openCli(id);savedFlash();if(msg)toast(msg)};
+ $('cl_nome').onchange=e=>{const v=e.target.value.trim().replace(/\s+/g,' ');if(v===c.nome){e.target.value=v;return}
+  if(!v){e.target.value=c.nome;return toast('Per salvare compila: nome del cliente')}
+  const x=cliFind(v);if(x&&x.id!==c.id){e.target.value=c.nome;return toast('Non salvato: «'+x.nome+'» esiste già',null,['Unisci',()=>mergeDialog(c.id,x.id)])}
+  const r=cliRename(c,v);done(r.u,c.nome.toUpperCase()+' · Nome aggiornato su '+(r.n===1?'1 card':r.n+' card')+'. Le fatture emesse restano come sono')};
+ [['cl_piva','piva'],['cl_email','email'],['cl_iva','iva']].forEach(([i,f])=>{$(i).onchange=e=>{const v=e.target.value.trim();if(v===(c[f]||''))return;const u=snapshot();c[f]=v;done(u)}});
+ $('cl_undo').onclick=()=>{const u=dUndo;dUndo=null;if(u){u();save();openCli(id);toast('Ultima modifica annullata')}};
+ $('dBody').querySelectorAll('[data-cliprog]').forEach(t=>{const go=()=>openDrawer('prog',t.dataset.cliprog);t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}});
+}
+const simRow=(a,b,one)=>'<div class="simrow"><span class="simn">'+(one?'':'<b>'+esc(a.nome)+'</b> <span class="note">('+nInc(cliProg(a.id).length).toLowerCase()+')</span> e ')+'<b>'+esc(b.nome)+'</b> <span class="note">('+nInc(cliProg(b.id).length).toLowerCase()+')</span></span><button type="button" class="btn g sm" data-simno="'+a.id+':'+b.id+'">Sono diversi</button><button type="button" class="btn s sm" data-simyes="'+a.id+':'+b.id+'">Unisci</button></div>';
+/* Unione: Andrea sceglie il nome da tenere */
+function mergeDialog(ia,ib){const A=cliBy(ia),B=cliBy(ib);if(!A||!B)return;let keep=cliProg(ib).length>cliProg(ia).length?ib:ia;const bothP=A.piva&&B.piva&&A.piva!==B.piva,cns=x=>cliProg(x).some(p=>p.bu==='CNS');
+ dState={k:'climerge'};$('dTitle').textContent='Unisci clienti';$('drawer').setAttribute('aria-label','Unisci clienti');$('dClose').hidden=true;
+ $('dBody').innerHTML='<div class="sec"><p style="margin:0 0 10px"><b>Quale nome vuoi tenere?</b></p><div class="labs" role="group" aria-label="Nome da tenere">'+[A,B].map(c=>'<button type="button" class="pill" data-keep="'+c.id+'">'+esc(c.nome)+'</button>').join('')+'</div><p class="note" style="margin:12px 0 0">Card, preventivi e fatture non ancora emesse passano al nome scelto. Le fatture già emesse restano come sono.'+(bothP?' Le due schede hanno P.IVA diverse: resta quella del nome scelto.':'')+(cns(ia)&&cns(ib)?' I RIF dei pacchetti CNS non cambiano.':'')+'</p></div>';
+ $('dFoot').innerHTML='<span style="flex:1"></span><button class="btn g" id="mg_x">Annulla</button><button class="btn p" id="mg_ok">Unisci</button>';document.body.classList.add('open');
+ const bs=[...$('dBody').querySelectorAll('[data-keep]')],draw=()=>bs.forEach(b=>{const on=b.dataset.keep===keep;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});bs.forEach(b=>b.onclick=()=>{keep=b.dataset.keep;draw()});draw();
+ $('mg_x').onclick=()=>closeDrawer(true);$('mg_ok').onclick=()=>{const k=cliBy(keep),l=cliBy(keep===ia?ib:ia);if(!k||!l)return closeDrawer(true);const ln=l.nome,u=cliMerge(k,l);save();closeDrawer(true);toast(k.nome.toUpperCase()+' · Unito con «'+ln+'»',u)}}
+document.addEventListener('click',e=>{if(!e.target.closest)return;const n=e.target.closest('[data-simno]'),y=e.target.closest('[data-simyes]');if(y){const [a,b]=y.dataset.simyes.split(':');return mergeDialog(a,b)}
+ if(n){const [a,b]=n.dataset.simno.split(':'),A=cliBy(a),B=cliBy(b);if(!A||!B)return;const u=snapshot();A.no=[...new Set((A.no||[]).concat(b))];save();if(dState&&dState.k==='cli')openCli(dState.id);else render();toast('Segnati come clienti diversi',u)}});
+/* Nuove card: il regime IVA del cliente precompila gli interruttori, che restano modificabili */
+function cliVat(el){if(!el||el._vt)return;const pre=el.id==='ac_cli'?'ac':el.id==='f_cliente'?'f':'';if(!pre)return;const c=cliFind(el.value),v=c&&c.iva||'';if(!v&&!el._va)return;const a=$(pre+'_ivaEsc'),b=$(pre+'_rc');if(!a||!b)return;a.checked=v==='esc';b.checked=v==='rc';el._va=!!v}
+['input','change'].forEach(t=>document.addEventListener(t,e=>{const x=e.target;if(!x||!x.closest)return;if(x.id==='ac_cli'||x.id==='f_cliente')cliVat(x);else if(e.isTrusted&&x.type==='checkbox'&&x.closest('#dBody .vat')){const c=$('ac_cli')||$('f_cliente');if(c)c._vt=1}}));
+/* Elenco clienti: il nome apre la scheda, il + i progetti */
+document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('[data-clik]');if(k)return openCli(k.dataset.clik);const t=e.target.closest&&e.target.closest('[data-clitog]');if(!t)return;const c=t.dataset.clitog;ui.cliOpen=ui.cliOpen||{};ui.cliOpen[c]=!ui.cliOpen[c];render()});
 function vClienti(){
- const rows=[];st.prog.filter(p=>match(p,'cli')).forEach(p=>{const cli=String(p.cliente||'').trim()||'—';(p.storico||[]).forEach(x=>rows.push({cli,p,d:x.desc||x.servizio||cardName(p),rif:x.rif,imp:num(x.importo),v:{ivaEsc:x.ivaEsc,rc:x.rc},data:x.data||'',att:false}));rows.push({cli,p,d:cardName(p),rif:p.bu==='CNS'?pacRif(p):'',imp:num(p.importo),v:p,data:p.rifData||p.attivazione||p.inizio||p.creato||'',att:!isConc(p)})});
+ const rows=[],q=(ui.q.cli||'').toLowerCase();st.prog.filter(p=>match(p,'cli')).forEach(p=>{const cli=p.cliId||'';(p.storico||[]).forEach(x=>rows.push({cli,p,d:x.desc||x.servizio||cardName(p),rif:x.rif,imp:num(x.importo),v:{ivaEsc:x.ivaEsc,rc:x.rc},data:x.data||'',att:false}));rows.push({cli,p,d:cardName(p),rif:p.bu==='CNS'?pacRif(p):'',imp:num(p.importo),v:p,data:p.rifData||p.attivazione||p.inizio||p.creato||'',att:!isConc(p)})});
+ const has=new Set(st.prog.map(p=>p.cliId)),vuoti=(st.clienti||[]).filter(c=>!has.has(c.id)&&(!q||c.nome.toLowerCase().includes(q)));
  let h='<div class="vh"><h1>Clienti</h1>'+searchBox('cli')+'</div>';
- if(!rows.length)return h+'<div class="box empty">Nessun progetto.</div>';
- const G={};rows.forEach(r=>(G[r.cli]=G[r.cli]||[]).push(r));
- const op=ui.cliOpen=ui.cliOpen||{},row=(r,c,cl)=>'<tr data-open="prog:'+r.p.id+'"'+(cl?' class="'+cl+'"':'')+'><td>'+esc(c)+'</td><td>'+esc(r.d)+(r.rif&&!String(r.d).includes(r.rif)?' · '+esc(r.rif):'')+(r.att?' <span class="badge b">Attivo</span>':'')+'</td><td class="n">'+eur(r.imp)+VS(r.v)+'</td></tr>';
- const body=Object.keys(G).sort((a,b)=>{const T=k=>G[k].reduce((x,r)=>x+r.imp,0);return T(b)-T(a)||a.localeCompare(b,'it',{sensitivity:'base'})}).map(c=>{const rs=G[c].sort((a,b)=>String(a.data).localeCompare(String(b.data)));if(rs.length===1)return row(rs[0],c);const tot={};rs.forEach(r=>{const k=vatTxt(r.v);tot[k]=tot[k]||{s:0,v:r.v};tot[k].s+=r.imp});const np=new Set(rs.map(r=>r.p.id)).size,o=!!op[c];
-  return '<tr class="cgrp'+(o?' on':'')+'" data-clitog="'+esc(c)+'" aria-expanded="'+o+'"><td>'+esc(c)+'<span class="cchev" aria-hidden="true">'+(o?'−':'+')+'</span></td><td>'+np+(np===1?' progetto':' progetti')+(rs.length>np?' · '+(rs.length-np)+(rs.length-np===1?' rinnovo':' rinnovi'):'')+'</td><td class="n">'+Object.values(tot).map(t=>eur(t.s)+VS(t.v)).join('<br>')+'</td></tr>'+(o?rs.map(r=>row(r,c,'csub')).join(''):'')}).join('');
+ const sim=q?[]:cliPairs();if(sim.length)h+='<div class="box simbox"><h3>Nomi simili</h3><p class="note" style="margin:0 0 8px">Potrebbero essere lo stesso cliente: decidi tu se unirli.</p>'+sim.map(x=>simRow(x[0],x[1])).join('')+'</div>';
+ if(!rows.length&&!vuoti.length)return h+'<div class="box empty">Nessun cliente.</div>';
+ const G={};rows.forEach(r=>(G[r.cli]=G[r.cli]||[]).push(r));const N=c=>(cliBy(c)||{}).nome||'—';
+ const nb=c=>cliBy(c)?'<button type="button" class="clik" data-clik="'+c+'">'+esc(N(c))+'</button>':'—';
+ const op=ui.cliOpen=ui.cliOpen||{},row=(r,c,cl)=>'<tr data-open="prog:'+r.p.id+'"'+(cl?' class="'+cl+'"':'')+'><td>'+(cl?esc(N(c)):nb(c))+'</td><td>'+esc(r.d)+(r.rif&&!String(r.d).includes(r.rif)?' · '+esc(r.rif):'')+(r.att?' <span class="badge b">Attivo</span>':'')+'</td><td class="n">'+eur(r.imp)+VS(r.v)+'</td></tr>';
+ const body=Object.keys(G).sort((a,b)=>{const T=k=>G[k].reduce((x,r)=>x+r.imp,0);return T(b)-T(a)||N(a).localeCompare(N(b),'it',{sensitivity:'base'})}).map(c=>{const rs=G[c].sort((a,b)=>String(a.data).localeCompare(String(b.data)));if(rs.length===1)return row(rs[0],c);const tot={};rs.forEach(r=>{const k=vatTxt(r.v);tot[k]=tot[k]||{s:0,v:r.v};tot[k].s+=r.imp});const np=new Set(rs.map(r=>r.p.id)).size,o=!!op[c];
+  return '<tr class="cgrp'+(o?' on':'')+'" data-clitog="'+esc(c)+'"><td>'+nb(c)+'<button type="button" class="cchev" aria-expanded="'+o+'" aria-label="'+(o?'Chiudi':'Apri')+' i progetti di '+esc(N(c))+'">'+(o?'−':'+')+'</button></td><td>'+np+(np===1?' progetto':' progetti')+(rs.length>np?' · '+(rs.length-np)+(rs.length-np===1?' rinnovo':' rinnovi'):'')+'</td><td class="n">'+Object.values(tot).map(t=>eur(t.s)+VS(t.v)).join('<br>')+'</td></tr>'+(o?rs.map(r=>row(r,c,'csub')).join(''):'')}).join('')+
+  vuoti.sort((a,b)=>a.nome.localeCompare(b.nome,'it',{sensitivity:'base'})).map(c=>'<tr style="cursor:default"><td>'+nb(c.id)+'</td><td><span class="note">Nessun incarico</span></td><td class="n">—</td></tr>').join('');
  return h+'<div class="tw"><table class="stack"><thead><tr><th>Cliente</th><th>Descrizione</th><th class="n">Importo</th></tr></thead><tbody>'+body+'</tbody></table></div>';
 }
 function vConclusi(){
@@ -1009,7 +1087,7 @@ const colSop=c=>(st.colSop&&st.colSop[c.k])||c.sop;
 /* ---------- drawer ---------- */
 let dState=null;
 const fatStatus=f=>f.stato==='contab'?'Fattura contabilizzata':f.stato==='dafare'?'Fattura da emettere':f.incassata?'Fattura incassata':'Fattura da incassare';
-function openDrawer(k,id,isNew){if(id&&!isNew&&['prev','prog','fat'].includes(k))ui.lastCard=k+':'+id;
+function openDrawer(k,id,isNew){if(k==='cli')return openCli(id);if(id&&!isNew&&['prev','prog','fat'].includes(k))ui.lastCard=k+':'+id;
  if(document.body.classList.contains('open')&&dState&&(dState.k!==k||dState.id!==id)){if(hasUnsaved())flushAdds();dUndo=null;const mv=$('mvMenu');if(mv)mv.remove()}
  const o=isNew?ui.newObj:find(k==='prev'?'prev':k==='prog'?'prog':'fat',id);if(!o)return closeDrawer(true);
  dState={k,id,isNew};if(!dDirty)dSnap=isNew?null:JSON.stringify(o);
@@ -1414,8 +1492,9 @@ function dpDraw(){
 addEventListener('resize',()=>dpPos());
 
 /* ---------- Autocompletamento clienti ---------- */
-function knownClients(){const m=new Map();const add=(n,bu)=>{n=String(n||'').trim();if(!n)return;const k=n.toLowerCase();if(!m.has(k))m.set(k,{n,bu:new Set()});if(bu)m.get(k).bu.add(bu)};
- st.prog.forEach(p=>add(p.cliente,p.bu));st.prev.forEach(p=>add(p.cliente,TIPI[p.tipo]&&p.stato!=='lead'?TIPI[p.tipo].bu:''));st.fat.forEach(f=>add(f.cliente,f.bu));return [...m.values()]}
+function knownClients(){const m=new Map();const add=(n,bu)=>{n=String(n||'').trim();if(!n)return;const k=cNorm(n);if(!m.has(k))m.set(k,{n,bu:new Set()});if(bu)m.get(k).bu.add(bu)};
+ (st.clienti||[]).forEach(c=>add(c.nome));
+ st.prog.forEach(p=>add(p.cliente,p.bu));st.prev.forEach(p=>add(p.cliente,TIPI[p.tipo]&&p.stato!=='lead'?TIPI[p.tipo].bu:''));st.fat.forEach(f=>{const c=f.cliId&&cliBy(f.cliId);add(c?c.nome:f.cliente,f.bu)});return [...m.values()]}
 function knownSuppliers(){const m=new Map();(st.notule||[]).forEach(n=>{const v=String(n.fornitore||'').trim();if(v&&!m.has(v.toLowerCase()))m.set(v.toLowerCase(),{n:v,bu:new Set()})});return [...m.values()]}
 function acAttach(inp){const SUP=inp.id==='nt_f';if(inp._ac)return;inp._ac=1;inp.setAttribute('autocomplete','off');const f=inp.closest('.fld')||inp.parentElement;const box=document.createElement('div');box.className='acl';box.hidden=true;box.setAttribute('role','listbox');f.appendChild(box);let items=[],idx=-1;
  const pick=n=>{inp.value=n;box.hidden=true;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));box.hidden=true};
@@ -1445,6 +1524,7 @@ const enh=new MutationObserver(enhanceInputs);enh.observe(document.body,{childLi
 
 
 fixIgyDemo();
+try{syncCli()}catch(e){console.error(e)}
 
 
 render();
