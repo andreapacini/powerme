@@ -1,5 +1,5 @@
 {
-const PM_VERS='3.6';
+const PM_VERS='3.7';
 /* ---------- icone (Iconoir/Lucide, tratto 1.5) ---------- */
 const ICO={check:'<path d="M5 13l4 4L19 7"/>',flusso:'<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6M6 9v6a3 3 0 003 3h6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',cartella:'<path d="M3 7.5V18a1.5 1.5 0 001.5 1.5h15A1.5 1.5 0 0021 18V9a1.5 1.5 0 00-1.5-1.5h-7.6L10 5H4.5A1.5 1.5 0 003 6.5z"/>',fulmine:'<path d="M14.5 1.5L6 13.2h5.2L9.5 22.5 18 10.6h-5.3z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',kanban:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',todo:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l1.5 1.5L11 8M7 15l1.5 1.5L11 13M13 9h6M13 15h6"/>',cerca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z"/>',server:'<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',euro:'<path d="M18 7a7 7 0 100 10M4 10h9M4 14h7"/>',listino:'<path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3M9 11h6M9 15h6"/>',download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>',consumi:'<path d="M4 20V10M10 20V4M16 20v-7M22 20V13"/>',tutto:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',copia:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/>',avviso:'<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',ore:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 const ico=(n,s)=>'<svg class="ico" width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(ICO[n]||ICO.tutto)+'</svg>';
@@ -356,7 +356,7 @@ function moveCard(k,id,col,pos){ui.lastCard=k+':'+id;
  const u=snapshot();let msg='';
  if(k==='prev'){
   if(o.stato==='lead'){if(col!=='inviati')return no('Un lead può andare solo in Preventivi inviati');if(gate(o,()=>reqs('prev',Object.assign({},o,{follow:o.follow||'x'}),'inviato'),'prev','Per farlo diventare preventivo compila'))return render();o.stato='inviato';if(!o.follow)o.follow=addDays(today(),st.set.follow||7);msg='In preventivi inviati'+(o.numero?'':': crea il documento da "Nuovo preventivo"')}
-  else if(col==='accettati'){if(gate(o,()=>reqs('prev',o,'accettato').filter(x=>x.f!=='pdfFirmato'),'prev','Per segnarlo accettato compila'))return render();o.stato='accettato';msg='Preventivo accettato: ora trasformalo in '+(BUNAME[modCat(o)]||'progetto')}
+  else if(col==='accettati'){if(gate(o,()=>{const r=reqs('prev',o,'accettato').filter(x=>x.f!=='pdfFirmato'),g=sopProg(o,'preventivo');if(g.t&&g.d<g.t)r.push({f:'@sop',l:'SOP NEW PREV ('+g.d+'/'+g.t+')'});return r},'prev','Per segnarlo accettato completa'))return render();o.stato='accettato';msg='Preventivo accettato: ora trasformalo in '+(BUNAME[modCat(o)]||'progetto')}
   else if(col==='inviati'){o.stato='inviato';msg='Riportato in Preventivi inviati'}
   else if(o.stato==='accettato'&&['doing','ricorrenti','coworkers'].includes(col)){render();return transformPrev(o)}
   else return no(o.stato==='accettato'?'Un preventivo accettato non si sposta: usa Trasforma':'Prima segnalo accettato, poi trasformalo');
@@ -1217,8 +1217,9 @@ function dPrev(o){
 function fPrev(o){
  let f='';
  if(o.stato==='lead')f+='<button class="btn p" data-d="daLead">Crea preventivo da modello</button>';
- if(o.stato==='bozza'||o.stato==='inviato')f+='<button class="btn p" data-d="accetta">Accettato</button><button class="btn s" data-d="rifiuta">Rifiutato</button>';
- if(o.stato==='accettato')f+='<button class="btn p" data-d="trasforma">Trasforma in '+(BUNAME[modCat(o)]||'…')+'</button><button class="btn s" data-d="riInvia">Torna in Preventivi inviati</button><button class="btn s" data-d="rifiuta">Rifiutato</button>';
+ const g=sopProg(o,'preventivo'),ok=!g.t||g.d>=g.t;
+ if((o.stato==='bozza'||o.stato==='inviato')&&ok)f+='<button class="btn p" data-d="accetta">Accettato</button><button class="btn s" data-d="rifiuta">Rifiutato</button>';
+ if(o.stato==='accettato')f+=(ok?'<button class="btn p" data-d="trasforma">':'<button hidden data-d="trasforma">')+'Trasforma in '+(BUNAME[modCat(o)]||'…')+'</button><button class="btn s" data-d="riInvia">Torna in Preventivi inviati</button><button class="btn s" data-d="rifiuta">Rifiutato</button>';
  return f+'<button class="btn d" data-d="del">Elimina</button>';
 }
 function helpers(p){
@@ -1274,9 +1275,9 @@ function dProg(o,isNew){
  if(o.bu==='CNS'){if(curPer(o)>0&&o.col!=='conclusi')h+=phaseSec(o,'pac_rinnovo',pacRnReq(o));if(o.offStart||o.col==='conclusi')h+=phaseSec(o,'pac_off',pacOffReq(o),pacMail(o))}
  return secOrder(h);
 }
-function fProg(o){const c=o.col,fin=c==='conclusi',endS=o.bu==='UX'?o.endStart:o.offStart,B=(d,l,v)=>'<button class="btn '+(v||'s')+'" data-d="'+d+'">'+l+'</button>';let f='';
- if(!fin&&!endS){if(o.bu==='UX')f+=c==='standby'?B('mvDoing','Riporta in sviluppo'):B('mvStandby','Metti in attesa');if(o.bu==='CNS')f+=c==='doing'?B('mvRic','Riporta nei pacchetti attivi'):B('mvDoing','Sposta in sviluppo');if(o.bu==='CNS')f+=B('rinnovaCns','Rinnova','p');if(o.bu==='IGY')f+=B('rinnovaIgy','Rinnova',(o.igyTipo||'fisso')==='fisso'?'p':'s')}
- if(['UX','CNS','IGY'].includes(o.bu)&&!fin)f+=endS?B('archivia','Archivia progetto','p'):B('chiudi','Chiudi progetto');
+function fProg(o){const c=o.col,fin=c==='conclusi',endS=o.bu==='UX'?o.endStart:o.offStart,B=(d,l,v)=>'<button class="btn '+(v||'s')+'" data-d="'+d+'">'+l+'</button>',pm=['UX','CNS','IGY'].includes(o.bu)?prevMiss(o).length:0;let f='';
+ if(!fin&&!endS&&!pm){if(o.bu==='UX')f+=c==='standby'?B('mvDoing','Riporta in sviluppo'):B('mvStandby','Metti in attesa');if(o.bu==='CNS')f+=c==='doing'?B('mvRic','Riporta nei pacchetti attivi'):B('mvDoing','Sposta in sviluppo');if(o.bu==='CNS')f+=B('rinnovaCns','Rinnova','p');if(o.bu==='IGY')f+=B('rinnovaIgy','Rinnova',(o.igyTipo||'fisso')==='fisso'?'p':'s')}
+ if(['UX','CNS','IGY'].includes(o.bu)&&!fin)f+=endS?(sopPending(o)?'':B('archivia','Archivia progetto','p')):(pm?'':B('chiudi','Chiudi progetto'));
  return f+(o.bu==='UX'?'':'<button class="btn d" data-d="del">Elimina</button>');
 }
 function dFat(o){
