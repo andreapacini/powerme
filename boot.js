@@ -89,7 +89,7 @@
     };
   }
   function locked() {
-    view('<p class="gsub">Bloccato.</p><p class="gerr" hidden></p><div class="gbtns"><button class="btn p" id="gOk">Sblocca</button></div><p class="gsub"><a href="#" id="gLost">Face ID / Touch ID non trova la passkey? Sblocca con le 24 parole</a></p>');
+    view('<p class="gsub">Bloccato.</p><p class="gerr" hidden></p><div class="gbtns"><button class="btn p" id="gOk">Sblocca</button></div><div class="glost"><p class="gsub">Face ID / Touch ID non trova la passkey?</p><button class="btn s" id="gLost">Sblocca con le 24 parole</button></div>');
     $('gOk').onclick = () => unlock(false);
     $('gLost').onclick = e => { e.preventDefault(); rebind(); };
     setTimeout(() => unlock(false), 50);
