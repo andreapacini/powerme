@@ -357,6 +357,8 @@
   }
   async function approve(d) { const wrap = await wrapFor(K.dek, d.dhPub); return api('approve', { id: d.id, wrap }); }
   async function revoke(id) { return api('revoke', { id }); }
+  async function icalPut(ics, key) { return api('icalput', { ics, key }); }
+  async function icalOff() { return api('icaloff', {}); }
   async function exportEncrypted() { // copia locale cifrata (per backup manuale)
     const recs = await all('recs'), keys = await allKeys('recs');
     return JSON.stringify({ kind: 'powerme-local-backup', v: 1, at: Date.now(), head, records: keys.map((k, i) => Object.assign({ rid: k }, recs[i])) });
@@ -365,7 +367,8 @@
 
   window.PM = {
     init, configure, setupFirst, requestPairing, pairingCode, checkApproved, recover, rebindWithWords, unlock, bioRegister, sync, changed,
-    listDevices, approve, revoke, exportEncrypted, forget, fingerprint,
+    listDevices, approve, revoke, icalPut, icalOff, exportEncrypted, forget, fingerprint,
+    get apiBase() { return API; },
     get deviceId() { return DEV && DEV.id; }, get lastOk() { return lastOk; }, get lastErr() { return lastErr; },
     set onRemote(f) { onRemote = f; }, set onConflict(f) { onConflict = f; }, set onStatus(f) { onStatus = f; },
     _test: { mnemonicFromEntropy, entropyFromMnemonic, explode, implode }

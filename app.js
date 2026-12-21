@@ -1,5 +1,5 @@
 {
-const PM_VERS='5.4';
+const PM_VERS='5.5';
 /* ---------- icone (Iconoir/Lucide, tratto 1.5) ---------- */
 const ICO={check:'<path d="M5 13l4 4L19 7"/>',flusso:'<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6M6 9v6a3 3 0 003 3h6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',cartella:'<path d="M3 7.5V18a1.5 1.5 0 001.5 1.5h15A1.5 1.5 0 0021 18V9a1.5 1.5 0 00-1.5-1.5h-7.6L10 5H4.5A1.5 1.5 0 003 6.5z"/>',fulmine:'<path d="M14.5 1.5L6 13.2h5.2L9.5 22.5 18 10.6h-5.3z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',kanban:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',todo:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l1.5 1.5L11 8M7 15l1.5 1.5L11 13M13 9h6M13 15h6"/>',cerca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z"/>',server:'<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',euro:'<path d="M18 7a7 7 0 100 10M4 10h9M4 14h7"/>',listino:'<path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3M9 11h6M9 15h6"/>',download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>',consumi:'<path d="M4 20V10M10 20V4M16 20v-7M22 20V13"/>',tutto:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',copia:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/>',avviso:'<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',ore:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 const ico=(n,s)=>'<svg class="ico" width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(ICO[n]||ICO.tutto)+'</svg>';
@@ -69,7 +69,7 @@ if(!st.sopPrevV2){st.sops.preventivo=JSON.parse(JSON.stringify(DEF_SOPS.preventi
 if(!st.modelliV2){st.modelli=JSON.parse(JSON.stringify(DEF_MODELLI));const MD=(window.PM_DEMO_DEF&&PM_DEMO_DEF.modelli)||{};st.modelli.forEach(m=>{if(MD[m.id])m.doc=MD[m.id]});st.modelliV2=1}
 st.sops=Object.assign({},JSON.parse(JSON.stringify(DEF_SOPS)),st.sops||{});
 function syncPdf(){const st0=(st.sops||{}).ux_completo;if(!st0)return;const i=(st0.steps||[]).findIndex(x=>/^Archivia il preventivo firmato/.test(x.s||''));if(i<0)return;(st.prog||[]).forEach(p=>{if(String(p.pdfFirmato||'').trim()&&projKey(p)==='ux_completo'){p.checks=p.checks||{};p.checks.ux_completo=p.checks.ux_completo||{};p.checks.ux_completo[i]=true}})}
-const save=()=>{dDirty=null;try{syncPdf()}catch(e){}try{syncImp()}catch(e){}try{syncCli()}catch(e){console.error(e)}setTimeout(()=>{try{toastCheck()}catch(e){}},0);try{window.PM&&PM.changed(st);persistOk=true}catch(e){persistOk=false}try{gcSoon()}catch(e){}};
+const save=()=>{dDirty=null;try{syncPdf()}catch(e){}try{syncImp()}catch(e){}try{syncCli()}catch(e){console.error(e)}setTimeout(()=>{try{toastCheck()}catch(e){}},0);try{window.PM&&PM.changed(st);persistOk=true}catch(e){persistOk=false}try{calSoon()}catch(e){}};
 window.__pmApply=s=>{st=migrate(Object.assign(JSON.parse(JSON.stringify(DEF)),s));try{syncCli()}catch(e){console.error(e)}render();if(document.body.classList.contains('open')&&typeof dState!=='undefined'&&dState&&dState.id){const o=dState.k==='cli'?cliBy(dState.id):find(dState.k,dState.id);if(!o)closeDrawer()}};
 const ui={filter:{},q:{},period:'anno',modello:null,draft:null};
 
@@ -1068,7 +1068,7 @@ function vImp(){
  if(tab==='link'){const LS=s.links||{};
   h+=box('Link esterni condivisi',LK.filter(([k])=>!LKBU[k]).map(([k,l])=>'<div class="fld" style="margin-bottom:10px"><label for="lnk_'+k+'">'+esc(l)+'</label><input id="lnk_'+k+'" data-lnk="'+k+'" inputmode="url" autocomplete="off" value="'+esc(LS[k]||'')+'"></div>').join('')+'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><button class="btn s" data-act="lnkimp">Importa link da file</button><input type="file" id="lnkFile" accept=".json,application/json" hidden></div>','Questi link (fogli Drive, bacheche, strumenti) restano solo nei tuoi dati cifrati, non nel codice pubblicato. I passi delle SOP li richiamano con @nome (es. @trello). I link usati da una sola BU sono nella scheda di quella BU (UX, CNS, IGY). I modelli dei preventivi e le cartelle Drive si impostano nelle schede Generali e UX/CNS/HST/IGY.')}
  else if(tab==='gen'){
-  h+=box('Google Calendar','<div class="fld" style="margin-bottom:10px"><label for="gcal_cid">Client ID Google</label><input id="gcal_cid" autocomplete="off" spellcheck="false" value="'+esc(s.gcalCid||'')+'"></div><p class="note" id="gcalNote" style="margin:0 0 10px">'+esc(gcStatus())+'</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+(s.gcalOn?'<button class="btn p" data-act="gcalsync">Sincronizza ora</button><button class="btn d" data-act="gcaloff">Scollega</button>':'<button class="btn p" data-act="gcalcon">Collega</button>')+'</div>','Le scadenze (follow-up, consegne UX, rinnovi HST, fine abbonamenti IGY, acconti e saldi previsti) vanno nel calendario PowerMe del tuo Google, senza importi. L\'app può modificare solo i calendari creati da lei.');h+=box('Dati','<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-act="export">'+ico('download')+'Esporta backup</button><button class="btn s" data-act="import">Importa backup</button><button class="btn d" data-act="wipecp">Svuota clienti e progetti</button><button class="btn d" data-act="reset">Svuota tutto</button></div>','I dati sono cifrati su questo dispositivo e sincronizzati solo con i tuoi dispositivi autorizzati. Il backup esportato qui è in chiaro: conservalo in un posto sicuro.');
+  h+=box('Calendario per Google',s.icalOn?'<div class="fld" style="margin-bottom:10px"><label for="cal_url">Indirizzo del calendario</label><input id="cal_url" readonly value="'+esc(calUrl())+'"></div><p class="note" id="calNote" style="margin:0 0 10px">'+esc(calStatus())+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-act="calcopy">Copia indirizzo</button><button class="btn s" data-act="calsync">Aggiorna ora</button><button class="btn d" data-act="caloff">Disattiva</button></div>':'<p class="note" id="calNote" style="margin:0 0 10px">'+esc(calStatus())+'</p><button class="btn p" data-act="calon">Attiva calendario</button>','In Google Calendar: Altri calendari → + → Da URL, incolla l\'indirizzo. Contiene follow-up, consegne UX, rinnovi HST, fine abbonamenti IGY, acconti e saldi previsti: solo nomi e date, mai importi. Google lo rilegge ogni qualche ora. Tieni l\'indirizzo per te: chi lo ha può leggere il calendario.');h+=box('Dati','<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-act="export">'+ico('download')+'Esporta backup</button><button class="btn s" data-act="import">Importa backup</button><button class="btn d" data-act="wipecp">Svuota clienti e progetti</button><button class="btn d" data-act="reset">Svuota tutto</button></div>','I dati sono cifrati su questo dispositivo e sincronizzati solo con i tuoi dispositivi autorizzati. Il backup esportato qui è in chiaro: conservalo in un posto sicuro.');
  }else if(tab==='dev'){
   h+='<div id="devBox"><div class="box"><p class="note" style="margin:0">Caricamento dispositivi…</p></div></div>';setTimeout(devLoad,0);
  }else if(tab==='listino'){
@@ -1407,51 +1407,37 @@ function costDialog(){
  $('nc_x').onclick=closeDrawer;
  $('nc_ok').onclick=()=>{const imp=Math.abs(num($('nc_imp').value));if(!imp)return toast('Per salvare compila: importo');st.costi.push(Object.assign({id:uid(),bu:ui.newCostBu,desc:$('nc_desc').value||'Costo',importo:imp,data:$('nc_data').value||today(),progettoId:null},vatGet('nc')));save();closeDrawer();toast('Costo registrato in Analisi costi')};
 }
-/* ---------- Google Calendar (scrittura diretta, solo calendari creati dall'app) ---------- */
-const GC={tok:null,exp:0,busy:false,again:false,last:0,n:0,err:''};
-const GCAPI='https://www.googleapis.com/calendar/v3';
-const gcOk=()=>GC.tok&&Date.now()<GC.exp-60000;
-const gcId=k=>'pm'+Array.from(new TextEncoder().encode(k)).map(b=>b.toString(16).padStart(2,'0')).join('');
-const gcUp=v=>String(v||'').trim().toUpperCase();
-const gcJ=(...a)=>a.map(x=>String(x||'').trim()).filter(Boolean).join(' ');
-function gcEvents(){const ev=[],add=(k,d,t)=>{if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d))ev.push({id:gcId(k),date:d,summary:t})};
- st.prev.filter(p=>(p.stato==='bozza'||p.stato==='inviato')&&!p.dueOk&&p.follow).forEach(p=>add('fu'+p.id,p.follow,gcJ(modCat(p)?'['+modCat(p)+']':'',gcUp(p.cliente),cardName(p))+', Follow-up'));
+/* ---------- Calendario per Google (sola lettura, "da URL") ---------- */
+const CAL={busy:false,again:false,last:0,n:0,err:'',sent:''};
+const calUp=v=>String(v||'').trim().toUpperCase();
+const calJ=(...a)=>a.map(x=>String(x||'').trim()).filter(Boolean).join(' ');
+function calEvents(){const ev=[],add=(k,d,t)=>{if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d))ev.push({uid:k+'@powerme',date:d,summary:t})};
+ st.prev.filter(p=>(p.stato==='bozza'||p.stato==='inviato')&&!p.dueOk&&p.follow).forEach(p=>add('fu'+p.id,p.follow,calJ(modCat(p)?'['+modCat(p)+']':'',calUp(p.cliente),cardName(p))+', Follow-up'));
  st.prog.filter(p=>!isConc(p)&&p.deadline).forEach(p=>{
-  if(p.bu==='UX')add('dl'+p.id,p.deadline,gcJ('[UX]',gcUp(p.cliente),cardName(p))+', Consegna');
-  else if(p.bu==='HST')add('dl'+p.id,p.deadline,gcJ('[HST]',gcUp(p.cliente),cardName(p)||p.servizio)+', Scadenza');
-  else if(p.bu==='IGY')add('dl'+p.id,p.deadline,gcJ('[IGY]',gcUp(p.cliente),p.igyTipo==='occasionale'?'Coworker occasionale':'Coworker fisso')+', Fine abbonamento')});
+  if(p.bu==='UX')add('dl'+p.id,p.deadline,calJ('[UX]',calUp(p.cliente),cardName(p))+', Consegna');
+  else if(p.bu==='HST')add('dl'+p.id,p.deadline,calJ('[HST]',calUp(p.cliente),cardName(p)||p.servizio)+', Scadenza');
+  else if(p.bu==='IGY')add('dl'+p.id,p.deadline,calJ('[IGY]',calUp(p.cliente),p.igyTipo==='occasionale'?'Coworker occasionale':'Coworker fisso')+', Fine abbonamento')});
  st.fat.filter(f=>f.stato==='contab'&&f.data&&['acconto','saldo','tranche'].includes(f.tipo)).forEach(f=>{const p=st.prog.find(x=>x.id===f.progettoId),tl=f.tipo==='tranche'?(TRORD[f.tn]||'Tranche'):f.tipo==='acconto'?'Acconto':'Saldo';
-  add('ft'+f.id,f.data,gcJ(gcUp(f.cliente),p?cardName(p):(f.desc||''))+', '+tl)});
- return ev}
-function gcConnect(){const cid=(st.set.gcalCid||'').trim();if(!cid)return toast('Per collegare Google Calendar compila: Client ID Google');
- const stt=uid()+uid(),ru=location.origin+location.pathname.replace(/[^/]*$/,'')+'oauth.html';
- const u='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:cid,redirect_uri:ru,response_type:'token',scope:'https://www.googleapis.com/auth/calendar.app.created',include_granted_scopes:'true',state:stt,prompt:GC.tok||st.set.gcalOn?'':'consent'}).toString();
- const w=window.open(u,'pmgoogle','width=480,height=640');if(!w)return toast('Non riesco ad aprire la finestra di Google: consenti i popup per PowerMe');
- const on=e=>{if(e.origin!==location.origin||!e.data||typeof e.data.pmGoogle!=='string')return;window.removeEventListener('message',on);
-  const q=new URLSearchParams(e.data.pmGoogle.replace(/^#/,''));if(q.get('state')!==stt||!q.get('access_token')){GC.err='Collegamento annullato';rerImp();return}
-  GC.tok=q.get('access_token');GC.exp=Date.now()+(+q.get('expires_in')||3600)*1000;GC.err='';if(!st.set.gcalOn){st.set.gcalOn=true;save()}gcSync()};
- window.addEventListener('message',on)}
-async function gcFetch(path,opt){const r=await fetch(GCAPI+path,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+GC.tok},opt&&opt.body?{'Content-Type':'application/json'}:{})}));
- if(r.status===401){GC.tok=null;throw new Error('scaduto')}return r}
-async function gcCal(){let id=st.set.gcalId;if(id){const r=await gcFetch('/calendars/'+encodeURIComponent(id));if(r.ok)return id}
- const r=await gcFetch('/calendars',{method:'POST',body:JSON.stringify({summary:'PowerMe',timeZone:'Europe/Rome'})});if(!r.ok)throw new Error('calendario '+r.status);
- id=(await r.json()).id;st.set.gcalId=id;save();return id}
-async function gcSync(){if(!st.set.gcalOn)return;if(!gcOk()){rerImp();return}if(GC.busy){GC.again=true;return}GC.busy=true;GC.err='';
- try{const cal=encodeURIComponent(await gcCal()),want=new Map(gcEvents().map(e=>[e.id,e])),have=new Map();let pt='';
-  do{const r=await gcFetch('/calendars/'+cal+'/events?maxResults=2500'+(pt?'&pageToken='+encodeURIComponent(pt):''));if(!r.ok)throw new Error('lettura '+r.status);const j=await r.json();(j.items||[]).forEach(x=>have.set(x.id,x));pt=j.nextPageToken||''}while(pt);
-  for(const [id,e] of want){const body={summary:e.summary,start:{date:e.date},end:{date:addDays(e.date,1)},reminders:{useDefault:true},status:'confirmed'},h=have.get(id);
-   if(!h){let r=await gcFetch('/calendars/'+cal+'/events',{method:'POST',body:JSON.stringify(Object.assign({id},body))});if(r.status===409)r=await gcFetch('/calendars/'+cal+'/events/'+id,{method:'PUT',body:JSON.stringify(body)});if(!r.ok)throw new Error('scrittura '+r.status)}
-   else if(h.summary!==e.summary||(h.start&&h.start.date)!==e.date){const r=await gcFetch('/calendars/'+cal+'/events/'+id,{method:'PATCH',body:JSON.stringify(body)});if(!r.ok)throw new Error('aggiornamento '+r.status)}}
-  for(const [id] of have)if(!want.has(id)){const r=await gcFetch('/calendars/'+cal+'/events/'+id,{method:'DELETE'});if(!r.ok&&r.status!==410&&r.status!==404)throw new Error('eliminazione '+r.status)}
-  GC.last=Date.now();GC.n=want.size}
- catch(e){GC.err=e.message==='scaduto'?'':'Sincronizzazione non riuscita ('+e.message+'). Riprova'}
- GC.busy=false;rerImp();if(GC.again){GC.again=false;gcSync()}}
-let gcT=0;const gcSoon=()=>{if(!st.set.gcalOn||!gcOk())return;clearTimeout(gcT);gcT=setTimeout(gcSync,3000)};
-function gcStatus(){if(!st.set.gcalOn)return 'Non collegato.';if(GC.busy)return 'Sincronizzazione in corso…';if(GC.err)return GC.err;
- if(!gcOk())return 'Collegamento da rinnovare: premi Sincronizza ora per aggiornare il calendario.';
- return GC.last?'Collegato · ultima sincronizzazione '+new Date(GC.last).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+' · '+GC.n+' eventi':'Collegato.'}
-function rerImp(){const n=$('gcalNote');if(n)n.textContent=gcStatus();if(route()==='imp'&&(ui.impTab||'gen')==='gen'){const a=document.activeElement;if(!a||a.id!=='gcal_cid')render()}}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='gcal_cid'){st.set.gcalCid=e.target.value.trim();save()}});
+  add('ft'+f.id,f.data,calJ(calUp(f.cliente),p?cardName(p):(f.desc||''))+', '+tl)});
+ return ev.sort((a,b)=>a.date.localeCompare(b.date)||a.uid.localeCompare(b.uid))}
+function calIcs(){const esc2=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'),dt=d=>d.replace(/-/g,'');
+ const fold=l=>{const b=new TextEncoder().encode(l);if(b.length<=74)return l;let out='',cur='';for(const ch of l){if(new TextEncoder().encode(cur+ch).length>73){out+=cur+'\r\n ';cur=''}cur+=ch}return out+cur};
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PowerMe//IT','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:PowerMe','X-WR-TIMEZONE:Europe/Rome','REFRESH-INTERVAL;VALUE=DURATION:PT1H','X-PUBLISHED-TTL:PT1H'];
+ calEvents().forEach(e=>L.push('BEGIN:VEVENT','UID:'+e.uid,'DTSTAMP:'+dt(today())+'T000000Z','DTSTART;VALUE=DATE:'+dt(e.date),'DTEND;VALUE=DATE:'+dt(addDays(e.date,1)),'SUMMARY:'+esc2(e.summary),'TRANSP:TRANSPARENT','END:VEVENT'));
+ L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
+const calUrl=()=>st.set.icalKey&&window.PM&&PM.apiBase?PM.apiBase+(PM.apiBase.includes('?')?'&':'?')+'r=ical&k='+st.set.icalKey:'';
+async function calPush(force){if(!st.set.icalOn||!st.set.icalKey||!window.PM||!PM.icalPut)return;if(CAL.busy){CAL.again=true;return}
+ const ics=calIcs();if(!force&&ics===CAL.sent)return;CAL.busy=true;CAL.err='';
+ try{await PM.icalPut(ics,st.set.icalKey);CAL.sent=ics;CAL.last=Date.now();CAL.n=calEvents().length}
+ catch(e){CAL.err=e.offline?'Offline: il calendario si aggiorna quando torna la connessione.':'Aggiornamento del calendario non riuscito. Riprova'}
+ CAL.busy=false;calNote();if(CAL.again){CAL.again=false;calPush()}}
+let calT=0;const calSoon=()=>{if(!st.set.icalOn)return;clearTimeout(calT);calT=setTimeout(()=>calPush(),4000)};
+function calOn(){const k=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b=>b.toString(16).padStart(2,'0')).join('');st.set.icalKey=k;st.set.icalOn=true;save();render();calPush(true)}
+async function calOffNow(){try{await PM.icalOff()}catch(e){return toast('Operazione non riuscita: controlla la connessione e riprova')}st.set.icalOn=false;st.set.icalKey='';CAL.sent='';CAL.last=0;save();render();toast('Calendario disattivato: l\'indirizzo non funziona più. Puoi rimuovere il calendario anche da Google')}
+function calStatus(){if(!st.set.icalOn)return 'Non attivo.';if(CAL.busy)return 'Aggiornamento in corso…';if(CAL.err)return CAL.err;
+ return CAL.last?'Attivo · aggiornato alle '+new Date(CAL.last).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+' · '+CAL.n+' eventi':'Attivo.'}
+function calNote(){const n=$('calNote');if(n)n.textContent=calStatus()}
+setTimeout(()=>{try{calPush()}catch(e){}},5000);
 function act(a,b){
  if(a==='cancelDraft'){ui.draft=null;ui.modello=null;ui.fromLead=null;if(dState&&dState.k==='pnew')closeDrawer(true);else render()}
  else if(a==='createPrev'){keepDraft();const d=ui.draft;{const ms=reqs('prev',{cliente:d.cliente,titolo:d.titolo,modello:ui.modello,doc:'x',importo:d.importo,follow:d.follow},'inviato');if(ms.length){const dv=id=>{const e=$(id);return e?e.value:''};toast('Per creare il preventivo compila: '+ms.map(x=>x.l).join(', '),null,null,()=>!reqs('prev',{cliente:dv('f_cliente'),titolo:dv('f_titolo'),modello:ui.modello,doc:dv('f_doc'),importo:dv('f_importo'),follow:dv('f_follow')},'inviato').filter(x=>x.f!=='doc').length);const mp={cliente:'f_cliente',titolo:'f_titolo',doc:'f_doc',importo:'f_importo',follow:'f_follow'};document.querySelectorAll('#main .fld.miss,#dBody .fld.miss').forEach(x=>x.classList.remove('miss'));ms.forEach(x=>{const e=$(mp[x.f]);e&&e.closest('.fld')&&e.closest('.fld').classList.add('miss')});return}}
@@ -1462,7 +1448,7 @@ function act(a,b){
  else if(a==='export')saveFile('ops-hub-backup-'+today()+'.json',JSON.stringify(st,null,1),'application/json');
  else if(a==='import')$('importFile').click();
  else if(a==='reset'){if(b.dataset.sure){const u=snapshot();st=JSON.parse(JSON.stringify(DEF));save();render();toast('Dati svuotati',u)}else{b.dataset.sure='1';b.textContent='Conferma: svuota tutto';setTimeout(()=>{b.textContent='Svuota tutto';delete b.dataset.sure},4000)}}
- else if(a==='wipecp'){if(b.dataset.sure){const u=snapshot();const ids=new Set([...st.prev,...st.prog].map(x=>x.id));st.costi=(st.costi||[]).filter(c=>!c.progettoId||!ids.has(c.progettoId));st.clienti=[];st.prev=[];st.prog=[];st.fat=[];st.notule=[];save();render();toast('Clienti, preventivi, progetti, fatture, notule e relativi costi svuotati',u)}else{b.dataset.sure='1';b.textContent='Conferma: svuota clienti e progetti';setTimeout(()=>{b.textContent='Svuota clienti e progetti';delete b.dataset.sure},4000)}}else if(a==='gcalcon')gcConnect();else if(a==='gcalsync'){if(gcOk())gcSync();else gcConnect()}else if(a==='gcaloff'){st.set.gcalOn=false;GC.tok=null;GC.last=0;save();render();toast('Google Calendar scollegato. Il calendario PowerMe resta in Google: puoi eliminarlo da lì')}else if(a==='cleardemo')clearDemo();
+ else if(a==='wipecp'){if(b.dataset.sure){const u=snapshot();const ids=new Set([...st.prev,...st.prog].map(x=>x.id));st.costi=(st.costi||[]).filter(c=>!c.progettoId||!ids.has(c.progettoId));st.clienti=[];st.prev=[];st.prog=[];st.fat=[];st.notule=[];save();render();toast('Clienti, preventivi, progetti, fatture, notule e relativi costi svuotati',u)}else{b.dataset.sure='1';b.textContent='Conferma: svuota clienti e progetti';setTimeout(()=>{b.textContent='Svuota clienti e progetti';delete b.dataset.sure},4000)}}else if(a==='calon')calOn();else if(a==='calsync')calPush(true);else if(a==='caloff'){if(b.dataset.sure)calOffNow();else{b.dataset.sure='1';b.textContent='Conferma: disattiva';setTimeout(()=>{b.textContent='Disattiva';delete b.dataset.sure},4000)}}else if(a==='calcopy'){navigator.clipboard.writeText(calUrl()).then(()=>toast('Indirizzo copiato'),()=>toast('Copia non riuscita: seleziona l\'indirizzo e copialo a mano'))}else if(a==='cleardemo')clearDemo();
  else if(a==='lstup')$('lstFile').click();
  else if(a==='lnkimp')$('lnkFile').click();
  else if(a==='addmod'){st.modelli.push({id:uid(),cat:'UX',nome:'Nuovo modello',tipo:'semplice',doc:''});save();render()}
