@@ -3,6 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const G = $('gate'), B = $('gateBody');
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.gbg').pauseAnimations(); } catch (e) {}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CFG = window.PM_CONFIG || {};
   const guessName = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Mac/.test(u) ? 'Mac' : 'Dispositivo'; };
@@ -110,7 +111,7 @@
     try {
       const st = await PM.unlock(skipBio === true);
       window.__PM_ST = st;
-      G.hidden = true; document.body.classList.remove('gated');
+      G.hidden = true; document.body.classList.remove('gated'); try { document.querySelector('.gbg').pauseAnimations(); } catch (e) {}
       startApp();
     } catch (e) { busy(b, false); err(e.message === 'Sblocco annullato' || e.name === 'NotAllowedError' ? 'Sblocco annullato.' : 'Impossibile aprire i dati: ' + msg(e)); }
   }
