@@ -16,9 +16,9 @@
 
   function home() {
     view('<p class="gsub">Questo dispositivo non è ancora collegato.</p>' +
-      '<button class="gopt" data-go="pair"><b>Collega a PowerMe</b><span>Hai già PowerMe su un altro dispositivo: lo approvi da lì.</span></button>' +
-      '<button class="gopt" data-go="setup"><b>Primo dispositivo</b><span>Configura PowerMe da zero con il codice di configurazione.</span></button>' +
-      '<button class="gopt" data-go="recover"><b>Recupera con la chiave di 24 parole</b><span>Se hai perso l\'accesso dagli altri dispositivi.</span></button>');
+      '<button class="gopt" data-go="pair"><b>Collega a PowerMe</b><span>Lo approvi da un altro dispositivo.</span></button>' +
+      '<button class="gopt" data-go="setup"><b>Primo dispositivo</b><span>Configura da zero con il codice.</span></button>' +
+      '<button class="gopt" data-go="recover"><b>Recupera con la chiave di 24 parole</b><span>Se hai perso gli altri dispositivi.</span></button>');
     B.querySelectorAll('[data-go]').forEach(b => b.onclick = () => ({ pair, setup, recover })[b.dataset.go]());
   }
   const nameFld = () => '<div class="fld"><label for="gName">Nome di questo dispositivo</label><input id="gName" value="' + esc(guessName()) + '" maxlength="40"></div>';
@@ -111,7 +111,7 @@
     try {
       const st = await PM.unlock(skipBio === true);
       window.__PM_ST = st;
-      G.hidden = true; document.body.classList.remove('gated'); try { document.querySelector('.gbg').pauseAnimations(); } catch (e) {}
+      G.hidden = true; document.body.classList.remove('gated'); try { document.querySelector('meta[name=theme-color]').content = '#efefdf'; } catch (e) {} try { document.querySelector('.gbg').pauseAnimations(); } catch (e) {}
       startApp();
     } catch (e) { busy(b, false); err(e.message === 'Sblocco annullato' || e.name === 'NotAllowedError' ? 'Sblocco annullato.' : 'Impossibile aprire i dati: ' + msg(e)); }
   }
