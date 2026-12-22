@@ -90,7 +90,7 @@
     };
   }
   function locked() {
-    view('<div class="glock"><p class="gsub">Bloccato.</p><p class="gerr" hidden></p><div class="gbtns"><button class="btn p" id="gOk">Sblocca</button><button class="btn s" id="gLost">Sblocca con le 24 parole</button></div></div>');
+    view('<div class="glock"><p class="gsub">Bloccato.</p><p class="gerr" hidden></p><div class="gbtns"><button class="btn p" id="gOk">Passkey</button><button class="btn s" id="gLost" title="Sblocca con le 24 parole">Recupera</button></div></div>');
     $('gOk').onclick = () => unlock(false);
     $('gLost').onclick = e => { e.preventDefault(); rebind(); };
     setTimeout(() => unlock(false), 50);
