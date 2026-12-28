@@ -1,5 +1,5 @@
 {
-const PM_VERS='7.0.39';
+const PM_VERS='7.0.40';
 /* ---------- icone (Iconoir/Lucide, tratto 1.5) ---------- */
 const ICO={check:'<path d="M5 13l4 4L19 7"/>',flusso:'<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6M6 9v6a3 3 0 003 3h6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',cartella:'<path d="M3 7.5V18a1.5 1.5 0 001.5 1.5h15A1.5 1.5 0 0021 18V9a1.5 1.5 0 00-1.5-1.5h-7.6L10 5H4.5A1.5 1.5 0 003 6.5z"/>',fulmine:'<path d="M14.5 1.5L6 13.2h5.2L9.5 22.5 18 10.6h-5.3z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',kanban:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',todo:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l1.5 1.5L11 8M7 15l1.5 1.5L11 13M13 9h6M13 15h6"/>',cerca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z"/>',server:'<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',euro:'<path d="M18 7a7 7 0 100 10M4 10h9M4 14h7"/>',listino:'<path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3M9 11h6M9 15h6"/>',download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>',consumi:'<path d="M4 20V10M10 20V4M16 20v-7M22 20V13"/>',tutto:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',copia:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/>',avviso:'<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',ore:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 const ico=(n,s)=>'<svg class="ico" width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(ICO[n]||ICO.tutto)+'</svg>';
@@ -653,7 +653,7 @@ const E={
  'K-S':['K','S','bloccata'],'S-K':['S','K','spunta i passi'],'K-U':['K','U',''],'U-K':['U','K',''],
  'K-M':['K','M','modifica'],'M-K':['M','K',''],'M-FD':['M','FD','servizio extra'],
  'K-R':['K','R','Rinnova'],'R-K':['R','K',''],'R-FD':['R','FD','fattura rinnovo'],
- 'FC-FD':['FC','FD',''],'FD-FE':['FD','FE','Segna emessa'],'FE-C':['FE','C','Chiudi anche il progetto'],'K-O':['K','O','Chiudi progetto'],'O-C':['O','C','Archivia progetto']
+ 'FC-FD':['FC','FD',''],'FD-FE':['FD','FE','Segna emessa'],'K-O':['K','O','Chiudi progetto'],'O-C':['O','C','Archivia progetto']
 };
 const box=k=>{const n=N[k];return{x:n[0]*PS,y:n[1]*PS,hw:A2,hd:A2}};
 const P=(k,s,o)=>{const b=box(k);return s==='n'?[b.x+o,b.y-b.hd]:s==='s'?[b.x+o,b.y+b.hd]:s==='w'?[b.x-b.hw,b.y+o]:[b.x+b.hw,b.y+o]};
@@ -678,8 +678,7 @@ const RT={
  'M-FD':[P('M','s',0),[X0,YC],[X4,YC],P('FD','s',0)],
  'R-FD':[P('R','e',0),[GA,Y4],[GA,YF],[X4-12,YF],P('FD','n',-12)],
  'FC-FD':[P('FC','e',0),[X4+8,Y2],P('FD','n',8)],
- 'FD-FE':[P('FD','w',0),P('FE','e',0)],
- 'FE-C':[P('FE','s',0),[X3,Y5],P('C','e',0)]
+ 'FD-FE':[P('FD','w',0),P('FE','e',0)]
 };
 const F={
  crea:{n:'Creazione',s:[
@@ -717,8 +716,7 @@ const F={
  ]},
  fat:{n:'Fatture',s:[
   {n:['FC','FD'],e:['FC-FD'],t:'Da contabilizzata a da emettere',x:'Quando è il momento di fatturare, la fattura passa da **Contabilizzate** a **Da emettere** (pulsante Sposta in da emettere).'},
-  {n:['FD','FE'],e:['FD-FE'],t:'Segna emessa e incassata',x:'Emetti su FattureInCloud e premi **Segna emessa**: numero FIC e data. Poi l\'interruttore Incassata segna il pagamento; nelle Emesse le non incassate hanno la scritta rossa "da incassare".'},
-  {n:['FE','O','C'],e:['FE-C'],t:'Emissione che chiude',x:'Per il **saldo** o la **fattura unica** l\'interruttore "Chiudi anche il progetto" è acceso: emettendo parte la chiusura (la card va in Progetti conclusi); con la SOP END completa usi **Archivia progetto**.'}
+  {n:['FD','FE'],e:['FD-FE'],t:'Segna emessa e incassata',x:'Emetti su FattureInCloud e premi **Segna emessa**: numero FIC e data. Poi l\'interruttore Incassata segna il pagamento; nelle Emesse le non incassate hanno la scritta rossa "da incassare".'}
  ]}
 };
 const ns='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
@@ -1446,7 +1444,7 @@ function emGroup(f){ui.emWith=ui.emWith||{};const sel=ui.emWith[f.id]||[];return
 function emGroupHtml(o){const others=st.fat.filter(x=>x.id!==o.id&&x.stato==='dafare'&&cliKey(x)&&cliKey(x)===cliKey(o));ui.emWith=ui.emWith||{};ui.emConc=ui.emConc||{};const sel=ui.emWith[o.id]||[],G=emGroup(o);let h='';
  if(others.length){const tot=G.reduce((a,x)=>a+num(x.importo),0);h+='<div class="fld w emg"><label>Emetti insieme a</label>'+others.map(x=>'<label class="pagsw emrow"><span class="sw"><input type="checkbox" data-emwith="'+x.id+'"'+(sel.includes(x.id)?' checked':'')+'><i></i></span><span class="emd">'+buPill(x.bu)+' '+esc(fatDesc(x)||'Fattura')+'</span><span class="emi">'+eur(num(x.importo))+'</span></label>').join('')+'<div class="emtot"><span>Totale fattura'+(G.length>1?' ('+G.length+' voci)':'')+'</span><b>'+eur(Math.round(tot*100)/100)+'</b></div><div><button type="button" class="btn s sm" data-emcopy>Copia righe</button></div></div>'}
  const pids=[...new Set(G.filter(x=>x.progettoId&&find('prog',x.progettoId)).map(x=>x.progettoId))];
- h+=pids.map(pid=>{const p=find('prog',pid),def=G.some(x=>x.progettoId===pid&&['saldo','unica'].includes(x.tipo)),on=pid in ui.emConc?ui.emConc[pid]:def;return '<div class="fld w"><label class="pagsw"><span class="sw"><input type="checkbox" data-emconc="'+pid+'"'+(on?' checked':'')+'><i></i></span><span>Chiudi anche il progetto'+(pids.length>1||G.length>1?' <b>'+esc(p.titolo||'')+'</b>':'')+'</span></label></div>'}).join('');
+
  return h}
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;if(t.dataset.emwith!=null&&dState&&dState.k==='fat'){ui.emWith=ui.emWith||{};const a=ui.emWith[dState.id]||[];ui.emWith[dState.id]=t.checked?a.concat(t.dataset.emwith):a.filter(x=>x!==t.dataset.emwith);openDrawer('fat',dState.id)}else if(t.dataset.emconc!=null){ui.emConc=ui.emConc||{};ui.emConc[t.dataset.emconc]=t.checked}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-emcopy]');if(!b||!dState)return;const f=find('fat',dState.id);if(!f)return;const t=emGroup(f).map(x=>(fatDesc(x)||'')+'\t'+String(num(x.importo).toFixed(2)).replace('.',',')).join('\n');copyMail(b,t,null)});
