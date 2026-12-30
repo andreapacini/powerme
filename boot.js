@@ -63,10 +63,22 @@
       '<div class="gbtns"><button class="btn g" id="gReset">Annulla richiesta</button></div>');
     $('gReset').onclick = async () => { clearInterval(poll); await PM.forget(); location.reload(); };
     const check = async () => {
-      try { const s = await PM.checkApproved(); if (s === 'approved') { clearInterval(poll); bio(); } else if (s === 'revoked') { clearInterval(poll); err('Richiesta rifiutata.'); } }
-      catch (e) { if (e.code === 'unknown_device') { clearInterval(poll); err('Richiesta scaduta o rifiutata: annullala e riprova.'); } }
+      try { const s = await PM.checkApproved(); if (s === 'verify') { clearInterval(poll); verifyApprover(); } else if (s === 'revoked') { clearInterval(poll); err('Richiesta rifiutata.'); } }
+      catch (e) {
+        if (e.code === 'unknown_device') { clearInterval(poll); err('Richiesta scaduta o rifiutata: annullala e riprova.'); }
+        else if (e.code === 'unsigned_approval' || e.code === 'bad_approval') { clearInterval(poll); err(e.code === 'unsigned_approval' ? 'Approvazione non firmata: aggiorna PowerMe sul dispositivo che approva (ricarica la pagina), poi annulla e riprova.' : 'Approvazione non valida: potrebbe essere un tentativo di manomissione. Annulla la richiesta e riprova.'); }
+      }
     };
     clearInterval(poll); poll = setInterval(check, 5000); check();
+  }
+  /* Secondo controllo: il codice del dispositivo che ha approvato deve essere identico a quello che mostra lui */
+  function verifyApprover() {
+    const a = PM.approverInfo();
+    view('<h1>Controlla chi ti ha approvato</h1><p class="gsub">Questo dispositivo è stato approvato' + (a.name ? ' da «' + esc(a.name) + '»' : '') + '. Sul dispositivo che hai usato per approvare, in <b>Impostazioni → Dispositivi</b>, il codice di «questo» deve essere identico a:</p>' +
+      '<div class="gcode">' + esc(a.code) + '</div><p class="gerr" hidden></p>' +
+      '<div class="gbtns"><button class="btn g" id="gNo">È diverso</button><button class="btn p" id="gOk">Sì, è identico</button></div>');
+    $('gNo').onclick = async () => { await PM.forget(); view('<h1>Collegamento annullato</h1><p class="gsub">Il codice non corrispondeva: qualcuno potrebbe aver tentato di manomettere il collegamento. Revoca questo dispositivo da quello autorizzato e riprova.</p><div class="gbtns"><button class="btn p" id="gOk">Ricomincia</button></div>'); $('gOk').onclick = () => location.reload(); };
+    $('gOk').onclick = async () => { try { await PM.confirmApproval(); bio(); } catch (e) { err(msg(e)); } };
   }
   function recover() {
     view('<h1>Recupero</h1><p class="gsub">Scrivi le 24 parole della chiave di recupero, separate da spazi.</p>' + nameFld() +

@@ -367,10 +367,30 @@
     return { status: r.status, code: await fingerprint(DEV.sigPub, DEV.dhPub) };
   }
   async function pairingCode() { return DEV ? fingerprint(DEV.sigPub, DEV.dhPub) : ''; }
+  /* La busta ricevuta deve essere firmata dal dispositivo che ha approvato, e la firma deve riguardare
+     proprio QUESTO dispositivo. Poi l'utente confronta il codice dell'approvante: così un server
+     manomesso non può consegnare una chiave dati scelta da lui. */
+  const approveMsg = (id, dhPub, wrap) => enc.encode('powerme-approve-v1\n' + id + '\n' + dhPub + '\n' + wrap);
   async function checkApproved() {
     const r = await api('me');
-    if (r.status === 'approved' && r.wrap) { await kvSet('wrap', r.wrap); await kvSet('phase', 'locked'); return 'approved'; }
+    if (r.status === 'approved' && r.wrap) {
+      let o; try { o = JSON.parse(atob(r.wrap)); } catch (e) { o = null; }
+      if (!o || o.v !== 'S1') { const e = new Error('unsigned_approval'); e.code = 'unsigned_approval'; throw e; }
+      const pub = await S.importKey('raw', unb64(o.bs), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      const ok = await S.verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, unb64(o.sig), approveMsg(DEV.id, DEV.dhPub, o.w));
+      if (!ok) { const e = new Error('bad_approval'); e.code = 'bad_approval'; throw e; }
+      approval = { wrap: o.w, code: await fingerprint(o.bs, o.bd), name: String(o.n || '') };
+      return 'verify';
+    }
     return r.status;
+  }
+  let approval = null;
+  /* Codice e nome del dispositivo che ha approvato, da confrontare a vista */
+  function approverInfo() { return approval && { code: approval.code, name: approval.name }; }
+  /* L'utente ha confermato che il codice è identico: solo ora la busta viene accettata */
+  async function confirmApproval() {
+    if (!approval) throw new Error('Nessuna approvazione da confermare');
+    await kvSet('wrap', approval.wrap); await kvSet('phase', 'locked'); approval = null;
   }
   async function recover(words, name, revokeOthers) {
     const ent = await entropyFromMnemonic(words); const rk = await recoveryKeys(ent);
@@ -402,10 +422,16 @@
   }
   async function listDevices() {
     const r = await api('devices');
-    for (const d of r.devices) { d.code = await fingerprint(d.sigPub, d.dhPub); d.me = d.id === DEV.id; }
+    for (const d of r.devices) { d.me = d.id === DEV.id; d.code = d.me ? await fingerprint(DEV.sigPub, DEV.dhPub) : await fingerprint(d.sigPub, d.dhPub); } // il codice di «questo» viene dalle chiavi locali, non dal server
     return r;
   }
-  async function approve(d) { const wrap = await wrapFor(K.dek, d.dhPub); return api('approve', { id: d.id, wrap }); }
+  /* Approva un nuovo dispositivo: la busta è firmata con la chiave di firma di QUESTO dispositivo */
+  async function approve(d) {
+    const w = await wrapFor(K.dek, d.dhPub);
+    const sig = await S.sign({ name: 'ECDSA', hash: 'SHA-256' }, DEV.sig.privateKey, approveMsg(d.id, d.dhPub, w));
+    const wrap = btoa(JSON.stringify({ v: 'S1', w, bs: DEV.sigPub, bd: DEV.dhPub, n: String((await kvGet('name')) || '').slice(0, 40), sig: b64(sig) }));
+    return api('approve', { id: d.id, wrap });
+  }
   async function revoke(id) { return api('revoke', { id }); }
   async function icalPut(ics, key) { return api('icalput', { ics, key }); }
   async function icalOff() { return api('icaloff', {}); }
@@ -416,7 +442,7 @@
   async function forget() { await wipeLocal(); }
 
   window.PM = {
-    init, configure, setupFirst, requestPairing, pairingCode, checkApproved, recover, rebindWithWords, needsPasskey, prfSupported, unlock, bioRegister, sync, changed,
+    init, configure, setupFirst, requestPairing, pairingCode, checkApproved, approverInfo, confirmApproval, recover, rebindWithWords, needsPasskey, prfSupported, unlock, bioRegister, sync, changed,
     listDevices, approve, revoke, icalPut, icalOff, exportEncrypted, forget, fingerprint,
     get apiBase() { return API; },
     get deviceId() { return DEV && DEV.id; }, get lastOk() { return lastOk; }, get lastErr() { return lastErr; },
