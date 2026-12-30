@@ -80,20 +80,21 @@
       catch (e) { err(e.code === 'max_devices' ? 'Hai già 3 dispositivi: spunta «Revoca tutti gli altri dispositivi» oppure revocane uno da un dispositivo autorizzato.' : msg(e)); busy(b, false); }
     };
   }
+  /* Passkey obbligatoria: senza Face ID / Touch ID (PRF) i dati di questo dispositivo non si aprono */
   async function bio() {
-    view('<h1>Sblocco con Face ID / Touch ID</h1><p class="gsub">A ogni apertura PowerMe chiederà Face ID o Touch ID su questo dispositivo.</p><p class="gerr" hidden></p>' +
-      '<div class="gbtns"><button class="btn g" id="gSkip">Non ora</button><button class="btn p" id="gOk">Attiva</button></div>');
-    $('gSkip').onclick = () => unlock(true);
+    view('<h1>Proteggi con Face ID / Touch ID</h1><p class="gsub">Da ora PowerMe si apre solo con Face ID o Touch ID su questo dispositivo: senza, nessuno può leggere i dati salvati qui, nemmeno con il dispositivo in mano.</p><p class="gerr" hidden></p>' +
+      '<div class="gbtns"><button class="btn p" id="gOk">Attiva</button></div>');
     $('gOk').onclick = async () => {
-      try { const ok = await PM.bioRegister(); if (!ok) err('Questo dispositivo non supporta Face ID / Touch ID nel browser.'); unlock(true); }
-      catch (e) { err('Attivazione annullata.'); }
+      const b = $('gOk'); err(''); busy(b, true, 'Attivo…');
+      try { await PM.bioRegister(); unlock(); }
+      catch (e) { busy(b, false); err(e.code === 'no_prf' ? 'Questo browser non supporta lo sblocco protetto con Face ID / Touch ID. Serve Safari su iOS 18 / macOS 15 o successivi, oppure Chrome aggiornato con il gestore password di Google.' : e.name === 'NotAllowedError' ? 'Attivazione annullata: riprova.' : 'Attivazione non riuscita: ' + msg(e)); }
     };
   }
   function locked() {
     view('<div class="glock"><p class="gsub">Bloccato.</p><p class="gerr" hidden></p><div class="gbtns"><button class="btn p" id="gOk">Passkey</button><button class="btn s" id="gLost" title="Sblocca con le 24 parole">Recupera</button></div></div>');
-    $('gOk').onclick = () => unlock(false);
+    $('gOk').onclick = () => unlock();
     $('gLost').onclick = e => { e.preventDefault(); rebind(); };
-    setTimeout(() => unlock(false), 50);
+    setTimeout(() => unlock(), 50);
   }
   function rebind() {
     view('<h1>Sblocca con le 24 parole</h1><p class="gsub">Usa questa strada solo se la passkey di Face ID / Touch ID è andata persa. Questo dispositivo resta collegato e non occupa un posto in più; dopo potrai registrare una nuova passkey.</p>' +
@@ -106,14 +107,18 @@
       catch (e) { err(e.code === 'bad_recovery' ? 'Le parole non sono corrette.' : e.code === 'too_many_attempts' ? 'Troppi tentativi: riprova tra un\'ora.' : msg(e)); busy(b, false); }
     };
   }
-  async function unlock(skipBio) {
+  async function unlock() {
     const b = $('gOk'); busy(b, true, 'Sblocco…'); err('');
     try {
-      const st = await PM.unlock(skipBio === true);
+      const st = await PM.unlock();
       window.__PM_ST = st;
       G.hidden = true; document.body.classList.remove('gated'); try { document.querySelector('meta[name=theme-color]').content = '#efefdf'; } catch (e) {} try { document.querySelector('.gbg').pauseAnimations(); } catch (e) {}
       startApp();
-    } catch (e) { busy(b, false); err(e.message === 'Sblocco annullato' || e.name === 'NotAllowedError' ? 'Sblocco annullato.' : 'Impossibile aprire i dati: ' + msg(e)); }
+    } catch (e) {
+      if (e.code === 'needs_passkey') return bio();
+      busy(b, false);
+      err(e.name === 'NotAllowedError' ? 'Sblocco annullato.' : e.code === 'no_prf' ? 'Questa passkey non può aprire i dati: usa «Recupera» con le 24 parole e registrane una nuova.' : 'Impossibile aprire i dati: ' + msg(e));
+    }
   }
   let started = false;
   function startApp() {
@@ -130,7 +135,7 @@
   (async function () {
     if (!window.crypto || !crypto.subtle || !window.indexedDB) { view('<p class="gsub">Questo browser non supporta la cifratura necessaria.</p>'); return; }
     boot = await PM.init(CFG.api || '');
-    if (boot.phase === 'locked') locked();
+    if (boot.phase === 'locked') { if (boot.protected) locked(); else bio(); }
     else if (boot.phase === 'pending') waiting();
     else home();
   })();

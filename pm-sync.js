@@ -198,6 +198,7 @@
     syncing = true; status('sync');
     try {
       await changeChain;
+      await flushLock();
       await pushQueue();
       await pull();
       lastOk = Date.now(); lastErr = ''; status('ok');
@@ -281,17 +282,63 @@
   }
   function emitRemote() { onRemote && onRemote(currentState()); }
 
-  /* ---------- Sblocco con Face ID / Touch ID (WebAuthn, autenticatore del dispositivo) ---------- */
-  async function bioRegister() {
+  /* ---------- Sblocco con Face ID / Touch ID (WebAuthn + estensione PRF) ----------
+     La busta della chiave dati è chiusa da un secondo lucchetto: una chiave AES che si
+     ricava SOLO dal segreto PRF della passkey, rilasciato dopo Face ID / Touch ID.
+     Senza la passkey, né la copia locale né quella sul server bastano per aprire i dati. */
+  let fresh = null; // busta appena aperta con Face ID in bioRegister: evita una seconda richiesta subito dopo
+  const isLocked = wrap => { try { return JSON.parse(atob(wrap)).v === 'L1'; } catch (e) { return false; } };
+  async function prfKey(secret, salt) {
+    const base = await S.importKey('raw', secret, 'HKDF', false, ['deriveKey']);
+    return S.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: enc.encode('powerme-unlock-v1') }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function prfEval(credId, salt) {
+    const a = await navigator.credentials.get({ publicKey: { challenge: rnd(32), allowCredentials: [{ type: 'public-key', id: credId }], userVerification: 'required', timeout: 60000, extensions: { prf: { eval: { first: salt } } } } });
+    const r = a && a.getClientExtensionResults && a.getClientExtensionResults().prf;
+    if (!r || !r.results || !r.results.first) { const e = new Error('no_prf'); e.code = 'no_prf'; throw e; }
+    return new Uint8Array(r.results.first);
+  }
+  async function lockWrap(wrap, credId, secret, salt) {
+    const iv = rnd(12);
+    const ct = await S.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode('powerme-lock:' + DEV.id) }, await prfKey(secret, salt), enc.encode(wrap));
+    return btoa(JSON.stringify({ v: 'L1', c: b64(credId), s: b64(salt), iv: b64(iv), ct: b64(ct) }));
+  }
+  async function openLocked(locked) {
+    const o = JSON.parse(atob(locked)), salt = unb64(o.s);
+    const secret = await prfEval(unb64(o.c), salt);
+    const pt = await S.decrypt({ name: 'AES-GCM', iv: unb64(o.iv), additionalData: enc.encode('powerme-lock:' + DEV.id) }, await prfKey(secret, salt), unb64(o.ct));
+    return dec.decode(pt);
+  }
+  async function prfSupported() {
     if (!window.PublicKeyCredential || !(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(() => false))) return false;
-    const c = await navigator.credentials.create({ publicKey: { rp: { name: 'PowerMe' }, user: { id: rnd(16), name: 'powerme-' + DEV.id.slice(0, 6), displayName: 'PowerMe' }, challenge: rnd(32), pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000, attestation: 'none' } });
-    await kvSet('bio', b64(c.rawId));
+    try { if (PublicKeyCredential.getClientCapabilities) { const c = await PublicKeyCredential.getClientCapabilities(); if (c && c['extension:prf'] === false) return false; } } catch (e) {}
     return true;
   }
-  async function bioCheck() {
-    const id = await kvGet('bio'); if (!id) return true;
-    const a = await navigator.credentials.get({ publicKey: { challenge: rnd(32), allowCredentials: [{ type: 'public-key', id: unb64(id) }], userVerification: 'required', timeout: 60000 } });
-    return !!(a && a.response && a.response.flags !== 0);
+  /* Registra la passkey e chiude la busta con il secondo lucchetto. Lancia no_prf se il dispositivo non lo supporta. */
+  async function bioRegister() {
+    if (!(await prfSupported())) { const e = new Error('no_prf'); e.code = 'no_prf'; throw e; }
+    const wrap = await kvGet('wrap');
+    if (!wrap) throw new Error('Nessuna chiave da proteggere');
+    const inner = isLocked(wrap) ? await openLocked(wrap) : wrap;
+    const salt = rnd(32);
+    const c = await navigator.credentials.create({ publicKey: { rp: { name: 'PowerMe' }, user: { id: rnd(16), name: 'powerme-' + DEV.id.slice(0, 6), displayName: 'PowerMe' }, challenge: rnd(32), pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' }, timeout: 60000, attestation: 'none', extensions: { prf: { eval: { first: salt } } } } });
+    const credId = new Uint8Array(c.rawId);
+    const ext = (c.getClientExtensionResults && c.getClientExtensionResults().prf) || {};
+    if (ext.enabled === false) { const e = new Error('no_prf'); e.code = 'no_prf'; throw e; }
+    // alcuni browser danno il segreto già alla creazione, altri solo al primo uso
+    const secret = ext.results && ext.results.first ? new Uint8Array(ext.results.first) : await prfEval(credId, salt);
+    const locked = await lockWrap(inner, credId, secret, salt);
+    await kvSet('wrap', locked); await kvSet('lockPending', 1); fresh = inner;
+    await tx('kv', 'readwrite', s => s.delete('bio'));
+    await flushLock();
+    return true;
+  }
+  /* Sostituisce sul server la busta in chiaro con quella chiusa (riprova a ogni sincronizzazione) */
+  async function flushLock() {
+    if (!(await kvGet('lockPending'))) return;
+    const wrap = await kvGet('wrap'); if (!isLocked(wrap)) return;
+    try { await api('setwrap', { wrap }); await tx('kv', 'readwrite', s => s.delete('lockPending')); }
+    catch (e) { console.warn('busta protetta non ancora inviata al server', e.code || e.message); }
   }
 
   /* ---------- Flussi ---------- */
@@ -299,7 +346,8 @@
   async function init(defaultApi) {
     API = defaultApi || (await kvGet('api')); DEV = await deviceKeys(false);
     const phase = DEV ? ((await kvGet('wrap')) ? 'locked' : ((await kvGet('phase')) || 'new')) : 'new';
-    return { phase, api: API, deviceId: DEV && DEV.id, hasBio: !!(await kvGet('bio')) };
+    const w = DEV && (await kvGet('wrap'));
+    return { phase, api: API, deviceId: DEV && DEV.id, protected: !!w && isLocked(w) };
   }
   async function setupFirst(token, name) {
     DEV = await deviceKeys(true);
@@ -334,18 +382,20 @@
     await kvSet('wrap', wrap); await kvSet('name', name); await kvSet('phase', 'locked'); await kvSet('head', 0);
     await putMany('recs', (await allKeys('recs')).map(k => [k, undefined]));
   }
-  /* Passkey persa: con le 24 parole si ricollega lo STESSO dispositivo (nessun posto in più) e si toglie lo sblocco biometrico */
+  /* Passkey persa: con le 24 parole si ricollega lo STESSO dispositivo (nessun posto in più); poi va registrata una nuova passkey */
   async function rebindWithWords(words) {
     if (!DEV) throw new Error('Questo dispositivo non ha una chiave: usa Recupero.');
     const name = (await kvGet('name')) || 'Dispositivo';
     await recover(words, name, false);
-    await tx('kv', 'readwrite', s => s.delete('bio'));
   }
-  /* Sblocco: verifica biometrica, chiave dati, cache locale, poi sincronizza */
-  async function unlock(skipBio) {
-    if (!skipBio && !(await bioCheck())) throw new Error('Sblocco annullato');
+  /* Serve una nuova passkey? (busta ancora senza secondo lucchetto) */
+  async function needsPasskey() { const w = await kvGet('wrap'); return !!w && !isLocked(w); }
+  /* Sblocco: Face ID / Touch ID → segreto PRF → busta → chiave dati, cache locale, poi sincronizza */
+  async function unlock() {
     const wrap = await kvGet('wrap');
-    await useDek(await unwrapSelf(DEV, wrap));
+    if (!isLocked(wrap)) { const e = new Error('needs_passkey'); e.code = 'needs_passkey'; throw e; }
+    const inner = fresh || await openLocked(wrap); fresh = null;
+    await useDek(await unwrapSelf(DEV, inner));
     await loadCache();
     try { await sync(); } catch (e) {}
     return currentState();
@@ -366,7 +416,7 @@
   async function forget() { await wipeLocal(); }
 
   window.PM = {
-    init, configure, setupFirst, requestPairing, pairingCode, checkApproved, recover, rebindWithWords, unlock, bioRegister, sync, changed,
+    init, configure, setupFirst, requestPairing, pairingCode, checkApproved, recover, rebindWithWords, needsPasskey, prfSupported, unlock, bioRegister, sync, changed,
     listDevices, approve, revoke, icalPut, icalOff, exportEncrypted, forget, fingerprint,
     get apiBase() { return API; },
     get deviceId() { return DEV && DEV.id; }, get lastOk() { return lastOk; }, get lastErr() { return lastErr; },
