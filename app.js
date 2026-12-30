@@ -1,5 +1,5 @@
 {
-const PM_VERS='7.0.81';
+const PM_VERS='7.0.82';
 /* ---------- icone (Iconoir/Lucide, tratto 1.5) ---------- */
 const ICO={check:'<path d="M5 13l4 4L19 7"/>',flusso:'<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6M6 9v6a3 3 0 003 3h6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',cartella:'<path d="M3 7.5V18a1.5 1.5 0 001.5 1.5h15A1.5 1.5 0 0021 18V9a1.5 1.5 0 00-1.5-1.5h-7.6L10 5H4.5A1.5 1.5 0 003 6.5z"/>',fulmine:'<path d="M14.5 1.5L6 13.2h5.2L9.5 22.5 18 10.6h-5.3z"/>',lista:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',kanban:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',todo:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l1.5 1.5L11 8M7 15l1.5 1.5L11 13M13 9h6M13 15h6"/>',cerca:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-6-4-9s1.5-6.4 4-9z"/>',server:'<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>',euro:'<path d="M18 7a7 7 0 100 10M4 10h9M4 14h7"/>',listino:'<path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3M9 11h6M9 15h6"/>',download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>',consumi:'<path d="M4 20V10M10 20V4M16 20v-7M22 20V13"/>',portafoglio:'<path d="M19 20H5a2 2 0 01-2-2V9a2 2 0 012-2h14a2 2 0 012 2v9a2 2 0 01-2 2z"/><path d="M16.5 14.25a.75.75 0 100-1.5.75.75 0 000 1.5z" fill="currentColor"/><path d="M18 7V5.6a2 2 0 00-2.52-1.93L4.48 6.67A2 2 0 003 8.6V9"/>',tutto:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',copia:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/>',avviso:'<path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',ore:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 const ico=(n,s)=>'<svg class="ico" width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(ICO[n]||ICO.tutto)+'</svg>';
@@ -41,7 +41,7 @@ const DEF_MODELLI=[
  {id:'m8',cat:'UX',nome:'Lista prezzi',tipo:'semplice',doc:''}
 ];
 const DEF={v:1,
-set:{tariffa:(window.PM_DEMO_DEF&&PM_DEMO_DEF.tariffa)||0,acconto:30,settimane:5,follow:7,cartella:(window.PM_DEMO_DEF&&PM_DEMO_DEF.cartella)||''},sops:DEF_SOPS,modelli:[],modelliV2:0,prev:[],prog:[],fat:[],costi:[],clienti:[],seq:1};
+set:{tariffa:(window.PM_DEMO_DEF&&PM_DEMO_DEF.tariffa)||0,acconto:30,settimane:5,follow:7,cartella:(window.PM_DEMO_DEF&&PM_DEMO_DEF.cartella)||''},sops:DEF_SOPS,modelli:[],modelliV2:0,prev:[],prog:[],fat:[],costi:[],clienti:[],anaV:[],anaA:[],anaD:[],seq:1};
 
 /* ---------- stato e persistenza (solo nel browser di Andrea) ---------- */
 /* Lo stato arriva decifrato da pm-sync.js (boot.js) e torna cifrato a ogni save() */
@@ -476,7 +476,7 @@ function igyOffPending(o){return igyOffReq(o).filter(x=>!x.ok).map(x=>({f:x.f,l:
 /* Lettura file Excel (.xls / .xlsx): libreria caricata solo quando serve */
 let _xl=null;
 function loadXLSX(){if(window.XLSX)return Promise.resolve(window.XLSX);if(_xl)return _xl;_xl=new Promise((ok,ko)=>{const e=document.createElement('script');e.src='xlsx.min.js';e.onload=()=>ok(window.XLSX);e.onerror=()=>{_xl=null;ko(new Error('lib'))};document.head.appendChild(e)});return _xl}
-async function readSheet(file){const X=await loadXLSX();const wb=X.read(await file.arrayBuffer(),{type:'array',cellDates:true});return X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
+async function readSheet(file){const X=await loadXLSX();const wb=X.read(await file.arrayBuffer(),{type:'array'});return X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
 function listinoFromRows(r){const hi=r.findIndex(x=>{const l=x.map(c=>String(c).toLowerCase());return l.some(c=>c.includes('nome'))&&l.some(c=>c.includes('prezzo'))});if(hi<0)return null;const h=r[hi].map(x=>String(x).toLowerCase());
  const ix=k=>h.findIndex(x=>x.includes(k));const iBU=ix('bu'),iCod=ix('codice'),iNome=ix('nome'),iDesc=ix('descrizione'),iP=ix('prezzo');
  const pr=v=>typeof v==='number'?v:num(String(v||'').replace(/[€\s]/g,'').replace(/\./g,'').replace(',','.'));const tx=i=>i>=0?String(r2[i]==null?'':r2[i]).trim():'';let r2;
@@ -1073,10 +1073,50 @@ function period(){const t=new Date(),y=t.getFullYear(),m=t.getMonth();
  if(ui.period==='mese')return[iso(new Date(y,m,1)),iso(new Date(y,m+1,0)),'mese corrente'];
  if(ui.period==='trim'){const q=Math.floor(m/3)*3;return[iso(new Date(y,q,1)),iso(new Date(y,q+3,0)),'trimestre corrente']}
  return[y+'-01-01',y+'-12-31','anno '+y]}
+const ANA_BU=[['UX','Progetti UX'],['RNT','Locazione'],['IGY','Coworking'],['HST','Hosting'],['CNS','Consulenze'],['PRNT','Stampe']];
+const ANA_IT={gennaio:1,febbraio:2,marzo:3,aprile:4,maggio:5,giugno:6,luglio:7,agosto:8,settembre:9,ottobre:10,novembre:11,dicembre:12};
+function anaDate(v){if(v==null||v==='')return '';if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10);
+ const t=String(v).trim();let m=t.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[1]+'-'+m[2]+'-'+m[3];
+ m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m){const y=+m[3]<100?2000+ +m[3]:+m[3];return y+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[1]).padStart(2,'0')}
+ m=t.toLowerCase().match(/^(\d{1,2})\s+([a-zà]+)\s+(\d{4})/);if(m&&ANA_IT[m[2]])return m[3]+'-'+String(ANA_IT[m[2]]).padStart(2,'0')+'-'+String(m[1]).padStart(2,'0');return ''}
+function anaAmt(v){if(typeof v==='number')return v;const t=String(v==null?'':v).replace(/[€\s]/g,'');if(!t)return 0;const n=parseFloat(t.indexOf(',')>=0?t.replace(/\./g,'').replace(',','.'):t);return isFinite(n)?n:0}
+function anaParse(rows){const L=r=>r.map(c=>String(c==null?'':c).trim().toLowerCase());
+ for(let i=0;i<Math.min(rows.length,15);i++){const h=L(rows[i]),ix=k=>h.findIndex(x=>x===k),cell=(r,k)=>k<0?'':r[k];
+  if(h.includes('imponibile')&&(h.includes('centro ricavo')||h.includes('centro costo'))){const vend=h.includes('centro ricavo'),iD=ix('data'),iS=ix('prox scadenza'),iDoc=ix('documento'),iN=ix('numero'),iSal=ix('saldato'),iB=ix(vend?'centro ricavo':'centro costo'),iC=ix('cliente'),iCat=ix('categoria'),iF=ix('fornitore'),iDe=ix('descrizione'),iI=ix('imponibile'),iL=ix('lordo');
+   const out=rows.slice(i+1).filter(r=>anaDate(cell(r,iD))).map(r=>vend?{d:anaDate(r[iD]),s:anaDate(cell(r,iS)),doc:String(cell(r,iDoc)||''),n:String(cell(r,iN)||''),sal:/^s/i.test(String(cell(r,iSal))),bu:String(cell(r,iB)||'').trim().toUpperCase(),cl:String(cell(r,iC)||''),imp:anaAmt(r[iI]),lor:anaAmt(cell(r,iL))}:{d:anaDate(r[iD]),bu:String(cell(r,iB)||'').trim().toUpperCase(),cat:String(cell(r,iCat)||''),f:String(cell(r,iF)||''),desc:String(cell(r,iDe)||''),imp:anaAmt(r[iI])});
+   return{kind:vend?'V':'A',rows:out}}
+  if(h.includes('entrate')&&h.includes('data')){const iE=ix('entrate'),iU=ix('uscite'),iD=ix('data'),bu=/hst/.test(h[0])?'HST':'IGY';const out=[];
+   rows.slice(i+1).forEach(r=>{const d=anaDate(r[iD]);if(!d)return;const e=anaAmt(r[iE]),u=iU>=0?anaAmt(r[iU]):0;if(e)out.push({bu,k:'r',d,cl:String(r[0]||''),imp:Math.abs(e)});if(u)out.push({bu,k:'c',d,cl:String(r[0]||''),imp:Math.abs(u)})});
+   return{kind:'D',bu,rows:out}}}
+ return null}
+const anaPct=(a,b)=>(Math.round(a/b*1000)/10+'').replace('.',',')+'%';
+function anaFill(a){return a.map((x,i)=>Object.assign({id:String(i+1)},x))}
+function anaYear(){let y=0;[...(st.anaV||[]),...(st.anaA||[]),...(st.anaD||[])].forEach(x=>{y=Math.max(y,+String(x.d).slice(0,4)||0)});return y||new Date().getFullYear()}
 function vAnalisi(bu){
- const y=new Date().getFullYear(),p=['anno','t1','t2','t3','t4'].includes(ui.period)?ui.period:'anno';
- const lab={anno:'Anno '+y,t1:'1° trimestre '+y,t2:'2° trimestre '+y,t3:'3° trimestre '+y,t4:'4° trimestre '+y}[p];
- return '<div class="vh"><h1>'+(bu?bu+' · '+BU[bu].n:'Analisi costi e ricavi complessivi')+'</h1>'+seg('period',[['anno','Anno'],['t1','T1'],['t2','T2'],['t3','T3'],['t4','T4']],p)+'</div><div class="box empty"><p><b>'+lab+'</b></p><p>Analisi da definire.</p></div>';
+ const p=['anno','t1','t2','t3','t4'].includes(ui.period)?ui.period:'anno',Y=anaYear();
+ const lab={anno:'Anno '+Y,t1:'1° trimestre '+Y,t2:'2° trimestre '+Y,t3:'3° trimestre '+Y,t4:'4° trimestre '+Y}[p];
+ const V=st.anaV||[],A=st.anaA||[],D=st.anaD||[],has=V.length||A.length||D.length;
+ const head='<div class="vh"><h1>'+(bu?bu+' · '+BU[bu].n:'Analisi costi e ricavi complessivi')+'</h1>'+seg('period',[['anno','Anno'],['t1','T1'],['t2','T2'],['t3','T3'],['t4','T4']],p)+'</div>';
+ const last=a=>a.reduce((m,x)=>x.d>m?x.d:m,'');
+ const info=has?'Vendite '+V.length+' (fino al '+fd(last(V))+') · Acquisti '+A.length+' (fino al '+fd(last(A))+')'+(D.length?' · Da contabilizzare '+[...new Set(D.map(x=>x.bu))].join(', '):'')+(st.set.anaData?' · aggiornato il '+fd(st.set.anaData):'')+'.':'Nessun dato caricato.';
+ const up='<div class="box" style="margin-bottom:14px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn p" data-act="anaup">'+ico('download')+'Carica file</button><span class="note">Export FattureInCloud di vendite e acquisti e registri da contabilizzare IGY e HST (.xls o .xlsx, anche più file insieme): sostituiscono i precedenti dello stesso tipo. '+info+'</span></div></div>';
+ if(!has)return head+up+'<div class="box empty"><p><b>'+lab+'</b></p><p>Carica i file per vedere ricavi e costi.</p></div>';
+ const q=p==='anno'?[1,12]:[{t1:1,t2:4,t3:7,t4:10}[p],{t1:3,t2:6,t3:9,t4:12}[p]],ms=[];for(let m=q[0];m<=q[1];m++)ms.push(m);
+ const inP=d=>d&&+d.slice(0,4)===Y&&+d.slice(5,7)>=q[0]&&+d.slice(5,7)<=q[1];
+ const keys=ANA_BU.map(x=>x[0]),bk=b=>keys.includes(b)?b:'—';
+ const T={};[...keys,'—'].forEach(b=>T[b]={r:0,c:0});const M={};ms.forEach(m=>M[m]={r:0,c:0});
+ const add=(b,k,d,v)=>{if(!inP(d))return;T[bk(b)][k]+=v;M[+d.slice(5,7)][k]+=v};
+ V.forEach(x=>add(x.bu,'r',x.d,x.imp));A.forEach(x=>add(x.bu,'c',x.d,x.imp));D.forEach(x=>add(x.bu,x.k==='r'?'r':'c',x.d,x.imp));
+ const R=Object.values(T).reduce((s,x)=>s+x.r,0),C=Object.values(T).reduce((s,x)=>s+x.c,0);
+ let h=head+up+'<div class="kpis"><div class="kpi"><div class="l">Ricavi</div><div class="v rev">'+eur(R)+'</div></div><div class="kpi"><div class="l">Costi</div><div class="v cost">'+ecost(C)+'</div></div><div class="kpi"><div class="l">Margine</div><div class="v" style="font-weight:800">'+eur(R-C)+'</div>'+(R?'<div class="f">'+anaPct(R-C,R)+' dei ricavi</div>':'')+'</div></div>';
+ const rows=[...ANA_BU,['—','Senza centro']].filter(x=>T[x[0]].r||T[x[0]].c);
+ h+='<div class="tw" style="margin-bottom:14px"><table class="stack"><thead><tr><th>Settore</th><th class="n">Ricavi</th><th class="n">Costi</th><th class="n">Margine</th><th class="n">%</th></tr></thead><tbody>'+rows.map(x=>{const t=T[x[0]],mg=t.r-t.c;return '<tr style="cursor:default"><td>'+(x[0]==='—'?'':buPill(x[0])+' ')+esc(x[1])+'</td><td class="n rev">'+eur(t.r)+'</td><td class="n cost">'+ecost(t.c)+'</td><td class="n">'+eur(mg)+'</td><td class="n">'+(t.r?anaPct(mg,t.r):'—')+'</td></tr>'}).join('')+'</tbody><tfoot><tr><td>Totale</td><td class="n rev">'+eur(R)+'</td><td class="n cost">'+ecost(C)+'</td><td class="n">'+eur(R-C)+'</td><td class="n">'+(R?anaPct(R-C,R):'—')+'</td></tr></tfoot></table></div>';
+ const mx=Math.max(1,...ms.map(m=>Math.max(M[m].r,M[m].c)));
+ h+='<div class="box" style="margin-bottom:14px"><h3>Andamento mensile</h3><div class="months" style="grid-template-columns:repeat('+ms.length+',minmax(0,1fr))">'+ms.map(m=>'<div class="mcol" title="'+MESI3[m-1]+': ricavi '+eur(M[m].r)+' · costi '+ecost(M[m].c)+'"><div class="r" style="height:'+Math.round(M[m].r/mx*130)+'px"></div><div class="c" style="height:'+Math.round(M[m].c/mx*130)+'px"></div><span>'+MESI3[m-1]+'</span></div>').join('')+'</div></div>';
+ const t0=today(),sc=V.filter(x=>!x.sal&&x.s&&x.s<t0).sort((a,b)=>a.s<b.s?-1:1);
+ if(sc.length){const days=s=>Math.round((new Date(t0)-new Date(s))/864e5),tot=sc.reduce((s,x)=>s+x.lor,0);
+  h+='<h3 class="fsec">Fatture scadute</h3><div class="tw"><table class="stack"><thead><tr><th>Cliente</th><th>Fattura</th><th>Scadenza</th><th class="n">Giorni</th><th class="n">Importo</th></tr></thead><tbody>'+sc.map(x=>'<tr style="cursor:default"><td>'+esc(x.cl)+'</td><td>'+esc(x.n)+'</td><td>'+fd(x.s)+'</td><td class="n cost">'+days(x.s)+'</td><td class="n">'+eur(x.lor)+'</td></tr>').join('')+'</tbody><tfoot><tr><td>Totale</td><td></td><td></td><td></td><td class="n">'+eur(tot)+'</td></tr></tfoot></table></div>'}
+ return h
 }
 const kpi=(l,v,c,f)=>'<div class="kpi"><div class="l">'+l+'</div><div class="v '+c+'">'+v+'</div>'+(f?'<div class="f">'+f+'</div>':'')+'</div>';
 function todoBox(){
@@ -1596,9 +1636,15 @@ function act(a,b){
  else if(a==='igyimp')igyImpDialog();
  else if(a==='wipecp'){if(b.dataset.sure){const u=snapshot();const ids=new Set([...st.prev,...st.prog].map(x=>x.id));st.costi=(st.costi||[]).filter(c=>!c.progettoId||!ids.has(c.progettoId));st.clienti=[];st.prev=[];st.prog=[];st.fat=[];st.notule=[];save();render();toast('Clienti, preventivi, progetti, fatture, notule e relativi costi svuotati',u)}else{b.dataset.sure='1';b.textContent='Conferma: svuota clienti e progetti';setTimeout(()=>{b.textContent='Svuota clienti e progetti';delete b.dataset.sure},4000)}}else if(a==='calon')calOn();else if(a==='calsync')calPush(true);else if(a==='caloff'){if(b.dataset.sure)calOffNow();else{b.dataset.sure='1';b.textContent='Conferma: disattiva';setTimeout(()=>{b.textContent='Disattiva';delete b.dataset.sure},4000)}}else if(a==='calcopy'){navigator.clipboard.writeText(calUrl()).then(()=>toast('Indirizzo copiato'),()=>toast('Copia non riuscita: seleziona l\'indirizzo e copialo a mano'))}else if(a==='cleardemo')clearDemo();
  else if(a==='lstup')$('lstFile').click();
+ else if(a==='anaup')$('anaFile').click();
  else if(a==='lnkimp')$('lnkFile').click();
  else if(a==='addmod'){st.modelli.push({id:uid(),cat:'UX',nome:'Nuovo modello',tipo:'semplice',doc:''});save();render()}
 }
+$('anaFile').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const u=snapshot(),ok=[],ko=[];
+ for(const f of fs){if(!/\.xlsx?$/i.test(f.name)){ko.push(f.name);continue}try{const r=anaParse(await readSheet(f));if(!r||!r.rows.length){ko.push(f.name);continue}
+  if(r.kind==='V'){st.anaV=anaFill(r.rows);ok.push('vendite')}else if(r.kind==='A'){st.anaA=anaFill(r.rows);ok.push('acquisti')}else{st.anaD=anaFill((st.anaD||[]).filter(x=>x.bu!==r.bu).concat(r.rows));ok.push('da contabilizzare '+r.bu)}}catch(x){ko.push(f.name)}}
+ if(ok.length){st.set.anaData=today();save();render()}
+ toast((ok.length?'Caricati: '+ok.join(', ')+'.':'')+(ko.length?(ok.length?' ':'')+'Non riconosciuti: '+ko.join(', ')+'. Servono .xls o .xlsx esportati da FattureInCloud o i registri da contabilizzare.':''),ok.length?u:null)};
 $('lstFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/\.xlsx?$/i.test(f.name)){toast('File non valido: carica un file Excel (.xls o .xlsx)');return}readSheet(f).then(r=>{const L=listinoFromRows(r);if(!L||!L.length){toast('File non valido: carica il listino esportato da FattureInCloud (.xls o .xlsx)');return}const u=snapshot();st.listino=L;st.set.lstData=today();save();render();toast('Listino aggiornato: '+L.length+' voci'+(igyNoLst().length?'. Mancano ancora: '+igyNoLst().join(', ')+' (prezzi in Impostazioni → IGY)':''),u)}).catch(()=>toast('Impossibile leggere il file: riprova con un .xls o .xlsx'))};
 $('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||!Array.isArray(d.prev)||!Array.isArray(d.fat))throw 0;const u=snapshot();st=d;st.sops=Object.assign({},JSON.parse(JSON.stringify(DEF_SOPS)),st.sops||{});save();render();toast('Backup importato',u)}catch(x){toast('File non valido: scegli un backup di PowerMe (.json)')}});e.target.value=''};
 
